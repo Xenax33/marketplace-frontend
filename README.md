@@ -30,16 +30,22 @@ The app runs at [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command                | What it does                                        |
-| ---------------------- | --------------------------------------------------- |
-| `npm run dev`          | Start the development server                        |
-| `npm run build`        | Build for production                                |
-| `npm run start`        | Serve the production build                          |
-| `npm run lint`         | Run ESLint (warnings fail too)                      |
-| `npm run lint:fix`     | Run ESLint and apply automatic fixes                |
-| `npm run format`       | Format every file with Prettier                     |
-| `npm run format:check` | Check formatting without changing files             |
-| `npm run typecheck`    | Type-check the project with the TypeScript compiler |
+| Command                 | What it does                                        |
+| ----------------------- | --------------------------------------------------- |
+| `npm run dev`           | Start the development server                        |
+| `npm run build`         | Build for production                                |
+| `npm run start`         | Serve the production build                          |
+| `npm run lint`          | Run ESLint (warnings fail too)                      |
+| `npm run lint:fix`      | Run ESLint and apply automatic fixes                |
+| `npm run format`        | Format every file with Prettier                     |
+| `npm run format:check`  | Check formatting without changing files             |
+| `npm run typecheck`     | Type-check the project with the TypeScript compiler |
+| `npm test`              | Run the tests once                                  |
+| `npm run test:watch`    | Run the tests and re-run them on every change       |
+| `npm run test:coverage` | Run the tests once with a coverage report           |
 
 Git hooks (installed automatically by `npm install`): before each commit, ESLint and
-Prettier run on the staged files; before each push, the type check runs.
+Prettier run on the staged files; before each push, the type check and the tests run.
+
+Tests use Vitest, React Testing Library and MSW. Any request a test hasn't mocked fails
+the test, so tests never reach the real API.
