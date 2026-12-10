@@ -5,6 +5,18 @@ import prettier from "eslint-config-prettier/flat";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 
+const sideEffectImportPrefix = "\\u0000";
+const typeImportSuffix = "\\u0000?";
+const stylesheet = "\\.css$";
+
+const importGroups = [
+  [`^${sideEffectImportPrefix}(?!.*${stylesheet})`],
+  [`^(react|react-dom|next)(/.*)?${typeImportSuffix}$`],
+  ["^@?\\w"],
+  ["^@/"],
+  [`^${sideEffectImportPrefix}.+${stylesheet}`],
+];
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -32,19 +44,7 @@ export default defineConfig([
           ],
         },
       ],
-      "simple-import-sort/imports": [
-        "error",
-        {
-          // Side-effect imports start with \u0000; type imports end with it.
-          groups: [
-            ["^\\u0000(?!.*\\.css$)"],
-            ["^(react|react-dom|next)(/.*)?\\u0000?$"],
-            ["^@?\\w"],
-            ["^@/"],
-            ["^\\u0000.+\\.css$"],
-          ],
-        },
-      ],
+      "simple-import-sort/imports": ["error", { groups: importGroups }],
       "simple-import-sort/exports": "error",
     },
   },
