@@ -17,13 +17,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { data } = await publicApi.POST("/api/auth/token/refresh/", {
+  const { data, response } = await publicApi.POST("/api/auth/token/refresh/", {
     body: { refresh },
   });
 
-  if (!data) {
+  if (response.status === 401) {
     return withoutSessionCookies(
       NextResponse.json({ detail: "Session expired." }, { status: 401 }),
+    );
+  }
+
+  if (!data) {
+    return NextResponse.json(
+      { detail: "Couldn't refresh the session. Try again." },
+      { status: 503 },
     );
   }
 

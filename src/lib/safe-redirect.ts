@@ -1,11 +1,15 @@
+const placeholderOrigin = "http://placeholder.invalid";
+
 export function safeRedirectPath(candidate: string | null): string {
-  if (
-    !candidate?.startsWith("/") ||
-    candidate.startsWith("//") ||
-    candidate.startsWith("/\\")
-  ) {
+  if (!candidate?.startsWith("/")) {
     return "/";
   }
 
-  return candidate;
+  const url = new URL(candidate, placeholderOrigin);
+
+  if (url.origin !== placeholderOrigin) {
+    return "/";
+  }
+
+  return `${url.pathname}${url.search}${url.hash}`;
 }

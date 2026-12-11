@@ -13,6 +13,9 @@ describe("safeRedirectPath", () => {
     ["a protocol-relative URL", "//evil.example"],
     ["a backslash trick", "/\\evil.example"],
     ["a path without a leading slash", "cart"],
+    ["a tab before a second slash", "/\t/evil.example"],
+    ["a newline before a second slash", "/\n/evil.example"],
+    ["a tab before a backslash", "/\t\\evil.example"],
   ])("falls back to home for %s", (_, candidate) => {
     expect(safeRedirectPath(candidate)).toBe("/");
   });

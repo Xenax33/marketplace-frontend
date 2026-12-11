@@ -34,8 +34,12 @@ async function runExclusivelyAcrossTabs<T>(task: () => Promise<T>): Promise<T> {
 async function requestNewAccessToken() {
   const response = await postToSession("refresh");
 
-  if (!response.ok) {
+  if (response.status === 401) {
     sessionStore.setAnonymous();
+    return null;
+  }
+
+  if (!response.ok) {
     return null;
   }
 

@@ -8,7 +8,9 @@ export async function POST(request: NextRequest) {
   const refresh = readRefreshToken(request);
 
   if (refresh) {
-    await publicApi.POST("/api/auth/logout/", { body: { refresh } });
+    await publicApi
+      .POST("/api/auth/logout/", { body: { refresh } })
+      .catch(() => undefined);
   }
 
   return withoutSessionCookies(NextResponse.json({}));

@@ -120,6 +120,25 @@ describe("POST /api/session/refresh", () => {
     expect(response.cookies.get("grove_session")?.maxAge).toBe(0);
   });
 
+  it.each([500, 503, 429])(
+    "keeps both cookies when the backend fails with %i",
+    async (status) => {
+      server.use(
+        http.post(`${backend}/api/auth/token/refresh/`, () =>
+          HttpResponse.json({ detail: "Unavailable." }, { status }),
+        ),
+      );
+
+      const response = await refresh(
+        sessionRequest("refresh", { refreshCookie: "refresh-1" }),
+      );
+
+      expect(response.status).toBe(503);
+      expect(response.cookies.get("grove_refresh")).toBeUndefined();
+      expect(response.cookies.get("grove_session")).toBeUndefined();
+    },
+  );
+
   it("answers 401 without a cookie and without calling the backend", async () => {
     const response = await refresh(sessionRequest("refresh"));
 
@@ -142,6 +161,20 @@ describe("POST /api/session/logout", () => {
     );
 
     expect(blacklisted).toEqual({ refresh: "refresh-1" });
+    expect(response.cookies.get("grove_refresh")?.maxAge).toBe(0);
+    expect(response.cookies.get("grove_session")?.maxAge).toBe(0);
+  });
+
+  it("clears the cookies even when the backend is unreachable", async () => {
+    server.use(
+      http.post(`${backend}/api/auth/logout/`, () => HttpResponse.error()),
+    );
+
+    const response = await logout(
+      sessionRequest("logout", { refreshCookie: "refresh-1" }),
+    );
+
+    expect(response.status).toBe(200);
     expect(response.cookies.get("grove_refresh")?.maxAge).toBe(0);
     expect(response.cookies.get("grove_session")?.maxAge).toBe(0);
   });

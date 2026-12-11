@@ -61,4 +61,17 @@ describe("refreshSession", () => {
     expect(sessionStore.getAccessToken()).toBeNull();
     expect(sessionStore.getStatus()).toBe("anonymous");
   });
+
+  it("keeps the session when the refresh fails for another reason", async () => {
+    sessionStore.setAuthenticated("old-access");
+    server.use(
+      http.post(refreshUrl, () =>
+        HttpResponse.json({ detail: "Try again later." }, { status: 503 }),
+      ),
+    );
+
+    expect(await refreshSession()).toBeNull();
+    expect(sessionStore.getAccessToken()).toBe("old-access");
+    expect(sessionStore.getStatus()).toBe("authenticated");
+  });
 });
