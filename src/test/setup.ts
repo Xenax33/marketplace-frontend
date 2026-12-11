@@ -13,6 +13,7 @@ import {
 vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
 URL.createObjectURL = vi.fn(() => "blob:preview");
 URL.revokeObjectURL = vi.fn();
+Element.prototype.scrollIntoView = vi.fn();
 
 beforeAll(() => {
   server.listen({ onUnhandledFrame: "error" });

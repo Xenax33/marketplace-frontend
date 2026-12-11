@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { use } from "react";
 
 import { Banknote, CreditCard, PackageX } from "lucide-react";
 
@@ -51,12 +50,11 @@ export function OrderDetailSkeleton() {
 
 export function OrderDetailView({
   role,
-  params,
+  orderId,
 }: {
   role: OrderRole;
-  params: Promise<{ id: string }>;
+  orderId: number;
 }) {
-  const orderId = Number(use(params).id);
   const { data: order, error } = useOrder(role, orderId);
   const back = backLinks[role];
 

@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { Check, LogIn, Pencil, ShoppingBag } from "lucide-react";
+import { Check, LogIn, MessageCircle, Pencil, ShoppingBag } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { z } from "zod";
 
 import type { Flight } from "@/components/cart/fly-to-cart";
 import { FlyToCart } from "@/components/cart/fly-to-cart";
+import { StartChatSheet } from "@/components/chat/start-chat-sheet";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useResetOnHide } from "@/hooks/use-reset-on-hide";
 import { useSessionStatus } from "@/hooks/use-session-status";
 import { ApiError } from "@/lib/api/api-error";
 import {
@@ -56,8 +58,11 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
   const prefersReducedMotion = useReducedMotion();
   const [flight, setFlight] = useState<Flight | null>(null);
   const [wasAdded, setWasAdded] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const isOwnListing = profile?.username === listing.seller.username;
   const isSoldOut = listing.status === "sold_out";
+
+  useResetOnHide(() => setIsChatOpen(false));
 
   async function handleAdd() {
     setWasAdded(false);
@@ -104,25 +109,36 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
     }
 
     return (
-      <Button
-        size="lg"
-        className="flex-1"
-        disabled={isSoldOut || addToCart.isPending}
-        onClick={() => void handleAdd()}
-      >
-        {wasAdded ? (
-          <Check aria-hidden="true" />
-        ) : (
-          <ShoppingBag aria-hidden="true" />
-        )}
-        {isSoldOut
-          ? "Sold out"
-          : addToCart.isPending
-            ? "Adding…"
-            : wasAdded
-              ? "Added, add another"
-              : "Add to cart"}
-      </Button>
+      <>
+        <Button
+          variant="glass"
+          size="icon"
+          aria-label="Chat with seller"
+          className="size-12"
+          onClick={() => setIsChatOpen(true)}
+        >
+          <MessageCircle aria-hidden="true" />
+        </Button>
+        <Button
+          size="lg"
+          className="flex-1"
+          disabled={isSoldOut || addToCart.isPending}
+          onClick={() => void handleAdd()}
+        >
+          {wasAdded ? (
+            <Check aria-hidden="true" />
+          ) : (
+            <ShoppingBag aria-hidden="true" />
+          )}
+          {isSoldOut
+            ? "Sold out"
+            : addToCart.isPending
+              ? "Adding…"
+              : wasAdded
+                ? "Added, add another"
+                : "Add to cart"}
+        </Button>
+      </>
     );
   }
 
@@ -153,6 +169,14 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
         )}
       </div>
       <div aria-hidden="true" className="h-24 md:hidden" />
+      {status === "authenticated" && !isOwnListing && (
+        <StartChatSheet
+          open={isChatOpen}
+          onOpenChange={setIsChatOpen}
+          listingId={listing.id}
+          sellerUsername={listing.seller.username}
+        />
+      )}
       {flight && <FlyToCart flight={flight} onDone={() => setFlight(null)} />}
     </>
   );

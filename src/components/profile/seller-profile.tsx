@@ -1,7 +1,5 @@
 "use client";
 
-import { use } from "react";
-
 import { CalendarDays, UserX } from "lucide-react";
 
 import { ListingFeed } from "@/components/listings/listing-feed";
@@ -28,12 +26,7 @@ export function SellerProfileSkeleton() {
   );
 }
 
-export function SellerProfile({
-  params,
-}: {
-  params: Promise<{ username: string }>;
-}) {
-  const { username } = use(params);
+export function SellerProfile({ username }: { username: string }) {
   const { data: profile, error } = usePublicProfile(username);
 
   if (error instanceof ApiError && error.status === 404) {
