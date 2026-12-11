@@ -1,7 +1,5 @@
 "use client";
 
-import { use } from "react";
-
 import { PackageX } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
@@ -24,8 +22,7 @@ export function EditListingSkeleton() {
   );
 }
 
-export function EditListing({ params }: { params: Promise<{ id: string }> }) {
-  const listingId = Number(use(params).id);
+export function EditListing({ listingId }: { listingId: number }) {
   const { data: listing, error } = useMyListing(listingId);
 
   return (

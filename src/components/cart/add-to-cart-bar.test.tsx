@@ -1,12 +1,14 @@
 import { screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AddToCartBar } from "@/components/cart/add-to-cart-bar";
 import type { ListingDetail } from "@/lib/queries/listings";
 import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 const backend = "http://localhost:8000";
 
