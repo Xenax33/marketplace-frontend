@@ -43,9 +43,13 @@ The app runs at [http://localhost:3000](http://localhost:3000).
 | `npm test`              | Run the tests once                                  |
 | `npm run test:watch`    | Run the tests and re-run them on every change       |
 | `npm run test:coverage` | Run the tests once with a coverage report           |
+| `npm run generate:api`  | Regenerate the API types from the running backend   |
 
 Git hooks (installed automatically by `npm install`): before each commit, ESLint and
 Prettier run on the staged files; before each push, the type check and the tests run.
+
+API types in `src/lib/api/schema.d.ts` are generated from the backend's OpenAPI schema
+(`http://localhost:8000/api/schema/`) and committed. Regenerate them whenever the API changes.
 
 Tests use Vitest, React Testing Library and MSW. Any request a test hasn't mocked fails
 the test, so tests never reach the real API.

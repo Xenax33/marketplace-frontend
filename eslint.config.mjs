@@ -58,6 +58,7 @@ export default defineConfig([
     "out/**",
     "build/**",
     "coverage/**",
+    "src/lib/api/schema.d.ts",
     "next-env.d.ts",
   ]),
 ]);
