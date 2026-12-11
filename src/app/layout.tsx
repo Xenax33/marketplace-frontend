@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { Suspense } from "react";
 
+import { SerwistProvider } from "@serwist/turbopack/react";
+
 import { AppHeader } from "@/components/layout/app-header";
 import { TabBar, TabBarView } from "@/components/layout/tab-bar";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { SessionBootstrap } from "@/components/providers/session-bootstrap";
+import { InstallPrompt } from "@/components/pwa/install-prompt";
 
 import "@/app/globals.css";
 
@@ -16,6 +19,12 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Grove",
+  appleWebApp: {
+    capable: true,
+    title: "Grove",
+    statusBarStyle: "black-translucent",
+  },
   title: {
     default: "Grove",
     template: "%s | Grove",
@@ -35,17 +44,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <div aria-hidden="true" className="mesh-backdrop" />
         <SessionBootstrap />
-        <QueryProvider>
-          <MotionProvider>
-            <AppHeader />
-            <main className="flex flex-1 flex-col pb-32 md:pb-10">
-              {children}
-            </main>
-            <Suspense fallback={<TabBarView activeHref={null} />}>
-              <TabBar />
-            </Suspense>
-          </MotionProvider>
-        </QueryProvider>
+        <SerwistProvider
+          swUrl="/serwist/sw.js"
+          disable={process.env.NODE_ENV !== "production"}
+          cacheOnNavigation={false}
+        >
+          <QueryProvider>
+            <MotionProvider>
+              <AppHeader />
+              <main className="flex flex-1 flex-col pb-32 md:pb-10">
+                {children}
+              </main>
+              <Suspense fallback={<TabBarView activeHref={null} />}>
+                <TabBar />
+              </Suspense>
+              <InstallPrompt />
+            </MotionProvider>
+          </QueryProvider>
+        </SerwistProvider>
       </body>
     </html>
   );

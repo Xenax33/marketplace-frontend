@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { withSerwist } from "@serwist/turbopack";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -17,4 +19,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSerwist(nextConfig);
