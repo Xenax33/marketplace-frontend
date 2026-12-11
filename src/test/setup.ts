@@ -11,6 +11,8 @@ import {
 } from "@/test/msw/unhandled-requests";
 
 vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
+URL.createObjectURL = vi.fn(() => "blob:preview");
+URL.revokeObjectURL = vi.fn();
 
 beforeAll(() => {
   server.listen({ onUnhandledFrame: "error" });

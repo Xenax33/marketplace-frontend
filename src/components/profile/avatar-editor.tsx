@@ -12,11 +12,9 @@ import { FormAlert } from "@/components/ui/form-alert";
 import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
 import { genericErrorMessage } from "@/lib/forms/apply-api-errors";
+import { acceptedImageTypes, validateImage } from "@/lib/images";
 import type { MyProfile } from "@/lib/queries/profile";
 import { useRemoveAvatar, useUploadAvatar } from "@/lib/queries/profile";
-
-const acceptedTypes = ["image/jpeg", "image/png", "image/webp"];
-const maxAvatarBytes = 5 * 1024 * 1024;
 
 const avatarErrorSchema = z.object({ avatar: z.array(z.string()) });
 
@@ -26,18 +24,6 @@ function avatarErrorMessage(error: unknown) {
   );
 
   return parsed.success ? parsed.data.avatar.join(" ") : genericErrorMessage;
-}
-
-function validateAvatar(file: File) {
-  if (!acceptedTypes.includes(file.type)) {
-    return "Upload a JPEG, PNG or WebP image.";
-  }
-
-  if (file.size > maxAvatarBytes) {
-    return "Image must be 5 MB or smaller.";
-  }
-
-  return null;
 }
 
 export function AvatarEditor({ profile }: { profile: MyProfile }) {
@@ -54,7 +40,7 @@ export function AvatarEditor({ profile }: { profile: MyProfile }) {
       return;
     }
 
-    const validationError = validateAvatar(file);
+    const validationError = validateImage(file);
     setErrorMessage(validationError ?? undefined);
 
     if (validationError) {
@@ -90,7 +76,7 @@ export function AvatarEditor({ profile }: { profile: MyProfile }) {
           <input
             id="avatar-file"
             type="file"
-            accept={acceptedTypes.join(",")}
+            accept={acceptedImageTypes.join(",")}
             className="peer sr-only"
             disabled={isBusy}
             onChange={(event) => void handleFileChange(event)}
