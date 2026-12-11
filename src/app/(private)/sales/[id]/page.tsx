@@ -1,5 +1,19 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 
-export default function SalePage() {
-  return <PagePlaceholder title="Sale" />;
+import {
+  OrderDetailSkeleton,
+  OrderDetailView,
+} from "@/components/orders/order-detail-view";
+
+export const metadata: Metadata = { title: "Order" };
+
+export default function SalePage({ params }: PageProps<"/sales/[id]">) {
+  return (
+    <section className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-8">
+      <Suspense fallback={<OrderDetailSkeleton />}>
+        <OrderDetailView role="seller" params={params} />
+      </Suspense>
+    </section>
+  );
 }

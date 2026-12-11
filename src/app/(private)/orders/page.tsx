@@ -1,5 +1,9 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import type { Metadata } from "next";
+
+import { OrderList } from "@/components/orders/order-list";
+
+export const metadata: Metadata = { title: "My orders" };
 
 export default function OrdersPage() {
-  return <PagePlaceholder title="My orders" />;
+  return <OrderList role="buyer" />;
 }
