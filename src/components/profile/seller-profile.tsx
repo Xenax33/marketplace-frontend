@@ -1,0 +1,76 @@
+"use client";
+
+import { use } from "react";
+
+import { CalendarDays, UserX } from "lucide-react";
+
+import { UserAvatar } from "@/components/profile/user-avatar";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api/api-error";
+import { displayName } from "@/lib/display-name";
+import { usePublicProfile } from "@/lib/queries/profile";
+
+const memberSinceFormat = new Intl.DateTimeFormat("en", {
+  month: "long",
+  year: "numeric",
+});
+
+export function SellerProfileSkeleton() {
+  return (
+    <div className="flex items-center gap-4">
+      <Skeleton className="size-24 rounded-full" />
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-7 w-48" />
+        <Skeleton className="h-4 w-32" />
+      </div>
+    </div>
+  );
+}
+
+export function SellerProfile({
+  params,
+}: {
+  params: Promise<{ username: string }>;
+}) {
+  const { username } = use(params);
+  const { data: profile, error } = usePublicProfile(username);
+
+  if (error instanceof ApiError && error.status === 404) {
+    return (
+      <div className="flex flex-col items-start gap-3 rounded-card bg-card p-6">
+        <UserX className="size-8 text-sprout" aria-hidden="true" />
+        <h1 className="text-2xl font-bold">Seller not found</h1>
+        <p className="text-muted-foreground">
+          This profile doesn&apos;t exist or is no longer active.
+        </p>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return <SellerProfileSkeleton />;
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
+        <UserAvatar
+          src={profile.avatar}
+          name={displayName(profile)}
+          size="lg"
+        />
+        <div className="flex min-w-0 flex-col gap-1">
+          <h1 className="truncate text-3xl font-bold tracking-tight">
+            {displayName(profile)}
+          </h1>
+          <p className="text-muted-foreground">@{profile.username}</p>
+        </div>
+      </div>
+      <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+        <CalendarDays className="size-4" aria-hidden="true" />
+        Member since {memberSinceFormat.format(new Date(profile.date_joined))}
+      </p>
+      {profile.bio && <p className="max-w-prose">{profile.bio}</p>}
+    </div>
+  );
+}

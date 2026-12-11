@@ -89,6 +89,6 @@ export async function verifyOtp(
 }
 
 export async function logOut() {
-  await postToSession("logout");
-  sessionStore.setAnonymous();
+  await postToSession("logout").catch(() => null);
+  sessionStore.setSignedOut();
 }

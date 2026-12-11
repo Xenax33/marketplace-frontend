@@ -1,4 +1,5 @@
-export type SessionStatus = "unknown" | "authenticated" | "anonymous";
+export type SessionStatus =
+  "unknown" | "authenticated" | "anonymous" | "signed-out";
 
 type Listener = () => void;
 
@@ -15,17 +16,22 @@ function notify() {
 export const sessionStore = {
   getAccessToken: () => accessToken,
   getStatus: () => status,
-  setAuthenticated(token: string) {
+  setAuthenticated: (token: string) => {
     accessToken = token;
     status = "authenticated";
     notify();
   },
-  setAnonymous() {
+  setAnonymous: () => {
     accessToken = null;
     status = "anonymous";
     notify();
   },
-  subscribe(listener: Listener) {
+  setSignedOut: () => {
+    accessToken = null;
+    status = "signed-out";
+    notify();
+  },
+  subscribe: (listener: Listener) => {
     listeners.add(listener);
     return () => {
       listeners.delete(listener);
