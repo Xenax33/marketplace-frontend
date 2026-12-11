@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useIsAuthenticated } from "@/hooks/use-session-status";
 import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
+import { toFormData } from "@/lib/api/form-data";
 import { publicApi } from "@/lib/api/public-client";
 import type { components } from "@/lib/api/schema";
 
@@ -58,12 +59,8 @@ export function useUploadAvatar() {
     mutationFn: (avatar: File) =>
       unwrap(
         api.PATCH("/api/users/me/", {
-          body: {},
-          bodySerializer: () => {
-            const formData = new FormData();
-            formData.append("avatar", avatar);
-            return formData;
-          },
+          body: { avatar },
+          bodySerializer: toFormData,
         }),
       ),
     onSuccess: saveResult,
