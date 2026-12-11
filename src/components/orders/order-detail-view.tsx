@@ -10,6 +10,7 @@ import { OrderActions } from "@/components/orders/order-actions";
 import { OrderStatusLabel } from "@/components/orders/order-status-label";
 import { OrderTimeline } from "@/components/orders/order-timeline";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { OrderReview } from "@/components/reviews/order-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { countryName } from "@/lib/countries";
@@ -98,6 +99,7 @@ export function OrderDetailView({
         </Link>
       </div>
       <OrderActions role={role} order={order} />
+      <OrderReview role={role} order={order} />
       <DetailSection title="Progress">
         <OrderTimeline history={order.status_history} />
       </DetailSection>

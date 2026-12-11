@@ -4,6 +4,8 @@ import { CalendarDays, UserX } from "lucide-react";
 
 import { ListingFeed } from "@/components/listings/listing-feed";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { SellerReviews } from "@/components/reviews/seller-reviews";
+import { RatingSummary } from "@/components/reviews/stars";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
@@ -58,6 +60,10 @@ export function SellerProfile({ username }: { username: string }) {
             {displayName(profile)}
           </h1>
           <p className="text-muted-foreground">@{profile.username}</p>
+          <RatingSummary
+            average={profile.rating.average}
+            count={profile.rating.count}
+          />
         </div>
       </div>
       <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -70,6 +76,8 @@ export function SellerProfile({ username }: { username: string }) {
         filters={{ seller: profile.username }}
         emptyMessage="No active listings right now."
       />
+      <h2 className="pt-4 text-2xl font-bold tracking-tight">Reviews</h2>
+      <SellerReviews username={profile.username} />
     </div>
   );
 }
