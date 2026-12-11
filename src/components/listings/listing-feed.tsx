@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { PackageSearch } from "lucide-react";
+
+import { ListingCard } from "@/components/listings/listing-card";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { ListingFilters } from "@/lib/queries/listings";
+import { useListingsFeed } from "@/lib/queries/listings";
+
+const gridClassName = "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4";
+
+export function ListingFeedSkeleton() {
+  return (
+    <div className={gridClassName}>
+      {Array.from({ length: 8 }, (_, index) => (
+        <Skeleton key={index} className="aspect-[3/4] rounded-card" />
+      ))}
+    </div>
+  );
+}
+
+type ListingFeedProps = {
+  filters?: ListingFilters;
+  emptyMessage?: string;
+};
+
+export function ListingFeed({
+  filters,
+  emptyMessage = "Nothing listed yet. Check back soon.",
+}: ListingFeedProps) {
+  const {
+    data,
+    isError,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useListingsFeed(filters);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+
+    if (!sentinel || !hasNextPage) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting && !isFetchingNextPage) {
+          void fetchNextPage();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(sentinel);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  if (isError && !data) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="Listings didn't load." />
+        <Button variant="glass" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return <ListingFeedSkeleton />;
+  }
+
+  const listings = data.pages.flatMap((page) => page.results);
+
+  if (listings.length === 0) {
+    return (
+      <div className="flex flex-col items-start gap-3 rounded-card bg-card p-6">
+        <PackageSearch className="size-8 text-sprout" aria-hidden="true" />
+        <p className="text-muted-foreground">{emptyMessage}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <ul className={gridClassName}>
+        {listings.map((listing) => (
+          <li key={listing.id}>
+            <ListingCard listing={listing} />
+          </li>
+        ))}
+      </ul>
+      <div ref={sentinelRef} />
+      {hasNextPage && (
+        <Button
+          variant="glass"
+          className="self-center"
+          disabled={isFetchingNextPage}
+          onClick={() => void fetchNextPage()}
+        >
+          {isFetchingNextPage ? "Loading more…" : "Show more listings"}
+        </Button>
+      )}
+    </div>
+  );
+}
