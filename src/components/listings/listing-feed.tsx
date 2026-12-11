@@ -26,11 +26,13 @@ export function ListingFeedSkeleton() {
 type ListingFeedProps = {
   filters?: ListingFilters;
   emptyMessage?: string;
+  showResultCount?: boolean;
 };
 
 export function ListingFeed({
   filters,
   emptyMessage = "Nothing listed yet. Check back soon.",
+  showResultCount = false,
 }: ListingFeedProps) {
   const {
     data,
@@ -39,6 +41,7 @@ export function ListingFeed({
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isPlaceholderData,
   } = useListingsFeed(filters);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -80,6 +83,7 @@ export function ListingFeed({
   }
 
   const listings = data.pages.flatMap((page) => page.results);
+  const resultCount = data.pages[0]?.count ?? 0;
 
   if (listings.length === 0) {
     return (
@@ -91,7 +95,16 @@ export function ListingFeed({
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div
+      aria-busy={isPlaceholderData}
+      className="flex flex-col gap-6 transition-opacity data-[stale=true]:opacity-60"
+      data-stale={isPlaceholderData}
+    >
+      {showResultCount && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {resultCount === 1 ? "1 result" : `${resultCount} results`}
+        </p>
+      )}
       <ul className={gridClassName}>
         {listings.map((listing) => (
           <li key={listing.id}>
