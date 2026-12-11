@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { ImageOff } from "lucide-react";
 
+import { listingCoverAttribute } from "@/lib/fly-to-cart-markers";
 import type { ListingDetail } from "@/lib/queries/listings";
 
 type ListingGalleryProps = {
@@ -38,6 +39,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
           <div
             key={image.id}
             className="relative aspect-square w-full shrink-0 snap-center bg-card"
+            {...(index === 0 ? { [listingCoverAttribute]: "" } : {})}
           >
             <Image
               src={image.image}
