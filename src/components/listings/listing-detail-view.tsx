@@ -13,6 +13,7 @@ import {
   Tag,
 } from "lucide-react";
 
+import { AddToCartBar } from "@/components/cart/add-to-cart-bar";
 import { ListingGallery } from "@/components/listings/listing-gallery";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -84,6 +85,7 @@ export function ListingDetailView({ listingId }: { listingId: number }) {
             )}
           </div>
         </div>
+        <AddToCartBar listing={listing} />
         <ul className="grid grid-cols-2 gap-3">
           <DetailFact icon={Sparkles}>
             {conditionLabels[listing.condition]}

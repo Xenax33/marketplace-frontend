@@ -1,5 +1,9 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import type { Metadata } from "next";
+
+import { CartPageContent } from "@/components/cart/cart-view";
+
+export const metadata: Metadata = { title: "Cart" };
 
 export default function CartPage() {
-  return <PagePlaceholder title="Cart" />;
+  return <CartPageContent />;
 }
