@@ -1,5 +1,6 @@
 import {
   infiniteQueryOptions,
+  keepPreviousData,
   queryOptions,
   useInfiniteQuery,
   useQuery,
@@ -54,7 +55,10 @@ export const categoriesQueryOptions = queryOptions({
 });
 
 export function useListingsFeed(filters: ListingFilters = {}) {
-  return useInfiniteQuery(listingsFeedQueryOptions(filters));
+  return useInfiniteQuery({
+    ...listingsFeedQueryOptions(filters),
+    placeholderData: keepPreviousData,
+  });
 }
 
 export function useListing(id: number) {
