@@ -4,6 +4,7 @@ import { use } from "react";
 
 import { CalendarDays, UserX } from "lucide-react";
 
+import { ListingFeed } from "@/components/listings/listing-feed";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
@@ -71,6 +72,11 @@ export function SellerProfile({
         Member since {memberSinceFormat.format(new Date(profile.date_joined))}
       </p>
       {profile.bio && <p className="max-w-prose">{profile.bio}</p>}
+      <h2 className="pt-4 text-2xl font-bold tracking-tight">Listings</h2>
+      <ListingFeed
+        filters={{ seller: profile.username }}
+        emptyMessage="No active listings right now."
+      />
     </div>
   );
 }

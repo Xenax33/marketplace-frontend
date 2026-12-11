@@ -316,6 +316,70 @@ export interface paths {
         patch: operations["my_listings_partial_update"];
         trace?: never;
     };
+    "/api/notifications/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["notifications_partial_update"];
+        trace?: never;
+    };
+    "/api/notifications/mark-all-read/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["notifications_mark_all_read_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/unread-count/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications_unread_count_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders/": {
         parameters: {
             query?: never;
@@ -345,7 +409,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["orders_partial_update"];
         trace?: never;
     };
     "/api/sales/": {
@@ -377,7 +441,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["sales_partial_update"];
         trace?: never;
     };
     "/api/users/{username}/": {
@@ -438,6 +502,20 @@ export interface components {
             postal_code?: string;
             country: components["schemas"]["CountryEnum"];
             is_default?: boolean;
+        };
+        BuyerOrder: {
+            readonly id: number;
+            status: components["schemas"]["OrderStatusEnum"];
+            /** Format: decimal */
+            readonly total_amount: string;
+            readonly buyer: components["schemas"]["ListingSeller"];
+            readonly seller: components["schemas"]["ListingSeller"];
+            readonly items: components["schemas"]["OrderItem"][];
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly shipping_address: components["schemas"]["ShippingAddress"];
+            readonly payment: components["schemas"]["Payment"];
+            readonly status_history: components["schemas"]["OrderStatusHistory"][];
         };
         CardRequest: {
             number: string;
@@ -829,6 +907,10 @@ export interface components {
             /** Format: uri */
             readonly avatar: string | null;
         };
+        ListingSellerRequest: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+        };
         /**
          * @description * `active` - Active
          *     * `hidden` - Hidden
@@ -838,6 +920,9 @@ export interface components {
         ListingStatusEnum: "active" | "hidden" | "sold_out";
         LoginRequest: {
             phone_number: string;
+        };
+        MarkAllRead: {
+            readonly marked_read: number;
         };
         MyListing: {
             readonly id: number;
@@ -881,6 +966,22 @@ export interface components {
             /** Format: date-time */
             readonly date_joined: string;
         };
+        Notification: {
+            readonly id: number;
+            readonly notification_type: components["schemas"]["NotificationTypeEnum"];
+            readonly message: string;
+            readonly order: number | null;
+            is_read: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `new_order` - New order
+         *     * `order_status_changed` - Order status changed
+         *     * `order_cancelled_by_buyer` - Order cancelled by buyer
+         * @enum {string}
+         */
+        NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer";
         /** @enum {unknown} */
         NullEnum: null;
         OTPVerifyRequest: {
@@ -984,6 +1085,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["MyListing"][];
         };
+        PaginatedNotificationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Notification"][];
+        };
         PaginatedOrderListList: {
             /** @example 123 */
             count: number;
@@ -1009,6 +1125,9 @@ export interface components {
             postal_code?: string;
             country?: components["schemas"]["CountryEnum"];
             is_default?: boolean;
+        };
+        PatchedBuyerOrderRequest: {
+            status?: components["schemas"]["OrderStatusEnum"];
         };
         PatchedCartItemRequest: {
             quantity?: number;
@@ -1038,6 +1157,12 @@ export interface components {
             /** Format: binary */
             avatar?: string | null;
         };
+        PatchedNotificationRequest: {
+            is_read?: boolean;
+        };
+        PatchedSellerOrderRequest: {
+            status?: components["schemas"]["OrderStatusEnum"];
+        };
         Payment: {
             readonly method: components["schemas"]["PaymentMethodEnum"];
             readonly status: components["schemas"]["PaymentStatusEnum"];
@@ -1058,9 +1183,10 @@ export interface components {
          * @description * `pending` - Pending
          *     * `paid` - Paid
          *     * `refunded` - Refunded
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
-        PaymentStatusEnum: "pending" | "paid" | "refunded";
+        PaymentStatusEnum: "pending" | "paid" | "refunded" | "cancelled";
         PublicProfile: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -1078,7 +1204,31 @@ export interface components {
             /** Format: decimal */
             readonly subtotal: string;
         };
+        SellerOrder: {
+            readonly id: number;
+            status: components["schemas"]["OrderStatusEnum"];
+            /** Format: decimal */
+            readonly total_amount: string;
+            readonly buyer: components["schemas"]["ListingSeller"];
+            readonly seller: components["schemas"]["ListingSeller"];
+            readonly items: components["schemas"]["OrderItem"][];
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly shipping_address: components["schemas"]["ShippingAddress"];
+            readonly payment: components["schemas"]["Payment"];
+            readonly status_history: components["schemas"]["OrderStatusHistory"][];
+        };
         ShippingAddress: {
+            full_name: string;
+            phone_number: string;
+            line1: string;
+            line2: string;
+            city: string;
+            state: string;
+            postal_code: string;
+            country: string;
+        };
+        ShippingAddressRequest: {
             full_name: string;
             phone_number: string;
             line1: string;
@@ -1112,6 +1262,9 @@ export interface components {
         };
         TokenRefreshRequest: {
             refresh: string;
+        };
+        UnreadCount: {
+            readonly unread_count: number;
         };
     };
     responses: never;
@@ -1777,6 +1930,94 @@ export interface operations {
             };
         };
     };
+    notifications_list: {
+        parameters: {
+            query?: {
+                is_read?: boolean;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedNotificationList"];
+                };
+            };
+        };
+    };
+    notifications_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotificationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedNotificationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedNotificationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    notifications_mark_all_read_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarkAllRead"];
+                };
+            };
+        };
+    };
+    notifications_unread_count_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
     orders_list: {
         parameters: {
             query?: {
@@ -1815,7 +2056,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrderDetail"];
+                    "application/json": components["schemas"]["BuyerOrder"];
+                };
+            };
+        };
+    };
+    orders_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedBuyerOrderRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedBuyerOrderRequest"];
+                "multipart/form-data": components["schemas"]["PatchedBuyerOrderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuyerOrder"];
                 };
             };
         };
@@ -1858,7 +2126,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrderDetail"];
+                    "application/json": components["schemas"]["SellerOrder"];
+                };
+            };
+        };
+    };
+    sales_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSellerOrderRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSellerOrderRequest"];
+                "multipart/form-data": components["schemas"]["PatchedSellerOrderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SellerOrder"];
                 };
             };
         };
