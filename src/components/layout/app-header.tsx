@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Bell, ShoppingBag } from "lucide-react";
+import { Bell } from "lucide-react";
 
 import { GroveLogo } from "@/components/brand/grove-logo";
+import { CartLink } from "@/components/cart/cart-link";
 import { DesktopNav, DesktopNavView } from "@/components/layout/desktop-nav";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -28,13 +29,7 @@ export function AppHeader() {
           >
             <Bell aria-hidden="true" />
           </Link>
-          <Link
-            href="/cart"
-            aria-label="Cart"
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          >
-            <ShoppingBag aria-hidden="true" />
-          </Link>
+          <CartLink />
         </div>
       </div>
     </header>
