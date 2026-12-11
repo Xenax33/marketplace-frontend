@@ -15,6 +15,8 @@ import {
 import { LogOutButton } from "@/components/auth/log-out-button";
 import { DeleteAccountButton } from "@/components/profile/delete-account-button";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { displayName } from "@/lib/display-name";
 import { useMyProfile } from "@/lib/queries/profile";
@@ -30,7 +32,18 @@ const menuItems: MenuItem[] = [
 ];
 
 function ProfileSummary() {
-  const { data: profile } = useMyProfile();
+  const { data: profile, isError, refetch } = useMyProfile();
+
+  if (!profile && isError) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="Your profile didn't load." />
+        <Button variant="glass" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
 
   if (!profile) {
     return (

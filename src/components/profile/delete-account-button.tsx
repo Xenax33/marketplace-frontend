@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -15,7 +14,6 @@ import { logOut } from "@/lib/session/session-client";
 
 export function DeleteAccountButton() {
   const router = useRouter();
-  const queryClient = useQueryClient();
   const deleteAccount = useDeleteAccount();
   const [isConfirming, setIsConfirming] = useState(false);
 
@@ -32,7 +30,6 @@ export function DeleteAccountButton() {
     }
 
     await logOut();
-    queryClient.clear();
     router.replace("/");
   }
 

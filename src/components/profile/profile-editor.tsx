@@ -3,6 +3,8 @@
 import { PageHeader } from "@/components/layout/page-header";
 import { AvatarEditor } from "@/components/profile/avatar-editor";
 import { ProfileForm } from "@/components/profile/profile-form";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMyProfile } from "@/lib/queries/profile";
 
@@ -18,7 +20,7 @@ function ProfileEditorSkeleton() {
 }
 
 export function ProfileEditor() {
-  const { data: profile } = useMyProfile();
+  const { data: profile, isError, refetch } = useMyProfile();
 
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8">
@@ -27,14 +29,21 @@ export function ProfileEditor() {
         backHref="/account"
         backLabel="Back to account"
       />
-      {profile ? (
+      {profile && (
         <>
           <AvatarEditor profile={profile} />
           <ProfileForm profile={profile} />
         </>
-      ) : (
-        <ProfileEditorSkeleton />
       )}
+      {!profile && isError && (
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="Your profile didn't load." />
+          <Button variant="glass" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        </div>
+      )}
+      {!profile && !isError && <ProfileEditorSkeleton />}
     </section>
   );
 }

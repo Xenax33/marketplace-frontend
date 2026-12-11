@@ -121,7 +121,9 @@ export function AddressBook() {
           ))}
         </ul>
       )}
-      {deleteAddress.isError && <FormAlert message={genericErrorMessage} />}
+      {(updateAddress.isError || deleteAddress.isError) && (
+        <FormAlert message={genericErrorMessage} />
+      )}
       <Sheet
         open={sheet !== null}
         onOpenChange={(isOpen) => {

@@ -5,6 +5,8 @@ import { use } from "react";
 import { CalendarDays, UserX } from "lucide-react";
 
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
@@ -33,7 +35,7 @@ export function SellerProfile({
   params: Promise<{ username: string }>;
 }) {
   const { username } = use(params);
-  const { data: profile, error } = usePublicProfile(username);
+  const { data: profile, error, refetch } = usePublicProfile(username);
 
   if (error instanceof ApiError && error.status === 404) {
     return (
@@ -43,6 +45,17 @@ export function SellerProfile({
         <p className="text-muted-foreground">
           This profile doesn&apos;t exist or is no longer active.
         </p>
+      </div>
+    );
+  }
+
+  if (!profile && error) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="This profile didn't load." />
+        <Button variant="glass" onClick={() => void refetch()}>
+          Try again
+        </Button>
       </div>
     );
   }
