@@ -1,1 +1,123 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme {
+  --color-pine: #0d2219;
+  --color-pine-surface: #132a20;
+  --color-forest: #15803d;
+  --color-forest-deep: #166534;
+  --color-sprout: #86d9a5;
+  --color-mist: #ecf3ee;
+  --color-lichen: #9db5a7;
+  --color-brass: #e3b95f;
+  --color-ember: #ff8a80;
+  --color-lagoon: #0f766e;
+  --color-moss: #3f6212;
+
+  --radius-field: 14px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--color-pine);
+  --color-foreground: var(--color-mist);
+  --color-card: var(--color-pine-surface);
+  --color-card-foreground: var(--color-mist);
+  --color-popover: var(--color-pine-surface);
+  --color-popover-foreground: var(--color-mist);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: rgb(255 255 255 / 0.08);
+  --color-secondary-foreground: var(--color-mist);
+  --color-muted: var(--color-pine-surface);
+  --color-muted-foreground: var(--color-lichen);
+  --color-accent: rgb(255 255 255 / 0.08);
+  --color-accent-foreground: var(--color-mist);
+  --color-destructive: var(--color-ember);
+  --color-border: rgb(255 255 255 / 0.14);
+  --color-input: rgb(255 255 255 / 0.16);
+  --color-ring: var(--color-sprout);
+}
+
+@utility glass {
+  background-color: color-mix(
+    in oklab,
+    var(--color-pine-surface) 55%,
+    transparent
+  );
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 12px 32px -12px rgb(2 16 9 / 0.7);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--color-pine-surface);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-pine-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility mesh-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-pine);
+  background-image:
+    radial-gradient(
+      60% 50% at 12% 8%,
+      color-mix(in oklab, var(--color-forest) 45%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 92% 88%,
+      color-mix(in oklab, var(--color-lagoon) 40%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 72% 32%,
+      color-mix(in oklab, var(--color-moss) 35%, transparent),
+      transparent 70%
+    );
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+}
