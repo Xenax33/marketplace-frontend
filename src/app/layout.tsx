@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { TabBar, TabBarView } from "@/components/layout/tab-bar";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { SessionBootstrap } from "@/components/providers/session-bootstrap";
 
 import "@/app/globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <div aria-hidden="true" className="mesh-backdrop" />
+        <SessionBootstrap />
         <MotionProvider>
           <AppHeader />
           <main className="flex flex-1 flex-col pb-32 md:pb-10">
