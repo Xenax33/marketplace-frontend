@@ -24,15 +24,22 @@ The app runs at [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-| Name | Example | Purpose |
-|---|---|---|
+| Name                  | Example                 | Purpose                     |
+| --------------------- | ----------------------- | --------------------------- |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Base URL of the backend API |
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Build for production |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint |
+| Command                | What it does                                        |
+| ---------------------- | --------------------------------------------------- |
+| `npm run dev`          | Start the development server                        |
+| `npm run build`        | Build for production                                |
+| `npm run start`        | Serve the production build                          |
+| `npm run lint`         | Run ESLint (warnings fail too)                      |
+| `npm run lint:fix`     | Run ESLint and apply automatic fixes                |
+| `npm run format`       | Format every file with Prettier                     |
+| `npm run format:check` | Check formatting without changing files             |
+| `npm run typecheck`    | Type-check the project with the TypeScript compiler |
+
+Git hooks (installed automatically by `npm install`): before each commit, ESLint and
+Prettier run on the staged files; before each push, the type check runs.
