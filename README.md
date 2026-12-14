@@ -51,5 +51,8 @@ Prettier run on the staged files; before each push, the type check and the tests
 API types in `src/lib/api/schema.d.ts` are generated from the backend's OpenAPI schema
 (`http://localhost:8000/api/schema/`) and committed. Regenerate them whenever the API changes.
 
+Grove is installable (PWA). The service worker only runs in production builds, so to try
+installing or offline mode run `npm run build` and then `npm run start`.
+
 Tests use Vitest, React Testing Library and MSW. Any request a test hasn't mocked fails
 the test, so tests never reach the real API.
