@@ -11,6 +11,7 @@ const stylesheet = "\\.css$";
 
 const importGroups = [
   [`^${sideEffectImportPrefix}(?!.*${stylesheet})`],
+  [`^node:`],
   [`^(react|react-dom|next)(/.*)?${typeImportSuffix}$`],
   ["^@?\\w"],
   ["^@/"],
