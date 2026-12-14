@@ -96,6 +96,7 @@ export function Inbox() {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
   } = useConversations();
   const conversations = data?.pages.flatMap((page) => page.results);
 
@@ -139,6 +140,7 @@ export function Inbox() {
           ))}
         </ul>
       )}
+      {isFetchNextPageError && <FormAlert message="More chats didn't load." />}
       {hasNextPage && (
         <Button
           variant="glass"

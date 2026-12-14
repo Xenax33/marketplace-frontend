@@ -48,7 +48,11 @@ export function ChatSkeleton() {
 
 export function ChatView({ conversationId }: { conversationId: number }) {
   const { data: profile } = useMyProfile();
-  const { data: conversation, error } = useConversation(conversationId);
+  const {
+    data: conversation,
+    error,
+    refetch: refetchConversation,
+  } = useConversation(conversationId);
   const history = useMessageHistory(conversationId);
   const sendMessage = useSendMessage(conversationId);
   const markRead = useMarkConversationRead(conversationId);
@@ -96,6 +100,26 @@ export function ChatView({ conversationId }: { conversationId: number }) {
           <p className="text-muted-foreground">
             This chat doesn&apos;t exist or isn&apos;t yours.
           </p>
+        </div>
+      </>
+    );
+  }
+
+  if ((!conversation && error) || (!history.data && history.isError)) {
+    return (
+      <>
+        <PageHeader title="Chat" backHref="/chats" backLabel="Back to chats" />
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="This chat didn't load." />
+          <Button
+            variant="glass"
+            onClick={() => {
+              void refetchConversation();
+              void history.refetch();
+            }}
+          >
+            Try again
+          </Button>
         </div>
       </>
     );
@@ -154,6 +178,9 @@ export function ChatView({ conversationId }: { conversationId: number }) {
       </Link>
       {listingNote && (
         <p className="text-sm text-muted-foreground">{listingNote}</p>
+      )}
+      {history.isFetchNextPageError && (
+        <FormAlert message="Older messages didn't load." />
       )}
       {history.hasNextPage && (
         <Button
