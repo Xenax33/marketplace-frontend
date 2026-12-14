@@ -63,7 +63,7 @@ function toFormValues(address: Address): AddressFormInput {
 
 type AddressFormProps = {
   address?: Address;
-  onSaved: () => void;
+  onSaved: (address: Address) => void;
 };
 
 export function AddressForm({ address, onSaved }: AddressFormProps) {
@@ -82,15 +82,13 @@ export function AddressForm({ address, onSaved }: AddressFormProps) {
 
   async function saveAddress(values: AddressFormOutput) {
     try {
-      if (address) {
-        await updateAddress.mutateAsync({
-          id: address.id,
-          changes: dirtyValues(values, dirtyFields),
-        });
-      } else {
-        await createAddress.mutateAsync(values);
-      }
-      onSaved();
+      const saved = address
+        ? await updateAddress.mutateAsync({
+            id: address.id,
+            changes: dirtyValues(values, dirtyFields),
+          })
+        : await createAddress.mutateAsync(values);
+      onSaved(saved);
     } catch (error) {
       applyMutationError(setError, error, addressFields);
     }
