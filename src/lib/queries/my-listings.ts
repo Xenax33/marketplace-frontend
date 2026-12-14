@@ -13,9 +13,7 @@ import type { components } from "@/lib/api/schema";
 import { nextPageNumber } from "@/lib/queries/listings";
 
 export type ListingStatus = components["schemas"]["ListingStatusEnum"];
-export type MyListing = Omit<components["schemas"]["MyListing"], "status"> & {
-  status?: ListingStatus;
-};
+export type MyListing = components["schemas"]["MyListing"];
 export type NewListing = components["schemas"]["MyListingRequest"];
 export type ListingChanges = components["schemas"]["PatchedMyListingRequest"];
 export type ListingImage = components["schemas"]["ListingImage"];

@@ -455,6 +455,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orders/{order_pk}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders/{id}/": {
         parameters: {
             query?: never;
@@ -519,6 +535,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/users/{username}/reviews/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["users_reviews_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/me/": {
         parameters: {
             query?: never;
@@ -539,6 +571,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ActiveUserTokenRefresh: {
+            refresh: string;
+            readonly access: string;
+        };
+        ActiveUserTokenRefreshRequest: {
+            refresh: string;
+        };
         Address: {
             readonly id: number;
             full_name: string;
@@ -575,6 +614,7 @@ export interface components {
             readonly shipping_address: components["schemas"]["ShippingAddress"];
             readonly payment: components["schemas"]["Payment"];
             readonly status_history: components["schemas"]["OrderStatusHistory"][];
+            readonly review: components["schemas"]["OrderReview"] | null;
         };
         CardRequest: {
             number: string;
@@ -1034,7 +1074,7 @@ export interface components {
             condition: components["schemas"]["ConditionEnum"];
             city: string;
             category: string;
-            status?: components["schemas"]["ListingEditableStatusEnum"];
+            status?: components["schemas"]["ListingStatusEnum"];
             readonly images: components["schemas"]["ListingImage"][];
             /** Format: date-time */
             readonly created_at: string;
@@ -1081,9 +1121,10 @@ export interface components {
          *     * `order_status_changed` - Order status changed
          *     * `order_cancelled_by_buyer` - Order cancelled by buyer
          *     * `new_message` - New message
+         *     * `new_review` - New review
          * @enum {string}
          */
-        NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer" | "new_message";
+        NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer" | "new_message" | "new_review";
         /** @enum {unknown} */
         NullEnum: null;
         OTPVerifyRequest: {
@@ -1103,6 +1144,7 @@ export interface components {
             readonly shipping_address: components["schemas"]["ShippingAddress"];
             readonly payment: components["schemas"]["Payment"];
             readonly status_history: components["schemas"]["OrderStatusHistory"][];
+            readonly review: components["schemas"]["OrderReview"] | null;
         };
         OrderItem: {
             readonly id: number;
@@ -1122,6 +1164,13 @@ export interface components {
             readonly buyer: components["schemas"]["ListingSeller"];
             readonly seller: components["schemas"]["ListingSeller"];
             readonly items: components["schemas"]["OrderItem"][];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        OrderReview: {
+            readonly id: number;
+            readonly rating: number;
+            readonly comment: string;
             /** Format: date-time */
             readonly created_at: string;
         };
@@ -1247,6 +1296,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["OrderList"][];
         };
+        PaginatedReviewList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Review"][];
+        };
         PatchedAddressRequest: {
             full_name?: string;
             phone_number?: string;
@@ -1330,6 +1394,35 @@ export interface components {
             /** Format: date-time */
             readonly date_joined: string;
         };
+        PublicProfileWithRating: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            readonly username: string;
+            readonly first_name: string;
+            readonly last_name: string;
+            readonly bio: string;
+            /** Format: uri */
+            readonly avatar: string | null;
+            /** Format: date-time */
+            readonly date_joined: string;
+            readonly rating: components["schemas"]["Rating"];
+        };
+        Rating: {
+            /** Format: double */
+            average: number | null;
+            count: number;
+        };
+        Review: {
+            readonly id: number;
+            rating: number;
+            comment: string;
+            readonly buyer: components["schemas"]["ListingSeller"];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        ReviewRequest: {
+            rating: number;
+            comment: string;
+        };
         SellerCart: {
             readonly seller: components["schemas"]["ListingSeller"];
             readonly items: components["schemas"]["CartItem"][];
@@ -1349,6 +1442,7 @@ export interface components {
             readonly shipping_address: components["schemas"]["ShippingAddress"];
             readonly payment: components["schemas"]["Payment"];
             readonly status_history: components["schemas"]["OrderStatusHistory"][];
+            readonly review: components["schemas"]["OrderReview"] | null;
         };
         ShippingAddress: {
             full_name: string;
@@ -1387,13 +1481,6 @@ export interface components {
         TokenPair: {
             readonly refresh: string;
             readonly access: string;
-        };
-        TokenRefresh: {
-            readonly access: string;
-            refresh: string;
-        };
-        TokenRefreshRequest: {
-            refresh: string;
         };
         UnreadCount: {
             readonly unread_count: number;
@@ -1655,9 +1742,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TokenRefreshRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["TokenRefreshRequest"];
-                "multipart/form-data": components["schemas"]["TokenRefreshRequest"];
+                "application/json": components["schemas"]["ActiveUserTokenRefreshRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ActiveUserTokenRefreshRequest"];
+                "multipart/form-data": components["schemas"]["ActiveUserTokenRefreshRequest"];
             };
         };
         responses: {
@@ -1666,7 +1753,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenRefresh"];
+                    "application/json": components["schemas"]["ActiveUserTokenRefresh"];
                 };
             };
         };
@@ -2312,6 +2399,33 @@ export interface operations {
             };
         };
     };
+    orders_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_pk: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReviewRequest"];
+                "multipart/form-data": components["schemas"]["ReviewRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+        };
+    };
     orders_retrieve: {
         parameters: {
             query?: never;
@@ -2446,7 +2560,31 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PublicProfile"];
+                    "application/json": components["schemas"]["PublicProfileWithRating"];
+                };
+            };
+        };
+    };
+    users_reviews_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+            };
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedReviewList"];
                 };
             };
         };

@@ -56,7 +56,7 @@ describe("ListingDetailView", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Road bike" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("$350.00")).toBeInTheDocument();
+    expect(screen.getAllByText("$350.00").length).toBeGreaterThan(0);
     expect(await screen.findByText("Sports & Hobbies")).toBeInTheDocument();
     expect(screen.getByText("2 available")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Saad Akbar/ })).toHaveAttribute(
