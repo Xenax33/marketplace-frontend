@@ -7,6 +7,8 @@ import { PackageX } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { EditListingForm } from "@/components/sell/edit-listing-form";
 import { PhotoManager } from "@/components/sell/photo-manager";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { useMyListing } from "@/lib/queries/my-listings";
@@ -26,7 +28,7 @@ export function EditListingSkeleton() {
 
 export function EditListing({ params }: { params: Promise<{ id: string }> }) {
   const listingId = Number(use(params).id);
-  const { data: listing, error } = useMyListing(listingId);
+  const { data: listing, error, refetch } = useMyListing(listingId);
 
   return (
     <>
@@ -47,6 +49,13 @@ export function EditListing({ params }: { params: Promise<{ id: string }> }) {
           <PhotoManager listing={listing} />
           <EditListingForm key={listing.id} listing={listing} />
         </>
+      ) : error ? (
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="This listing didn't load." />
+          <Button variant="glass" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        </div>
       ) : (
         <EditListingSkeleton />
       )}

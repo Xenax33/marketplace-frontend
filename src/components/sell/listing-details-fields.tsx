@@ -9,6 +9,7 @@ import type {
   ListingFormInput,
   ListingFormOutput,
 } from "@/components/sell/listing-form-schema";
+import { Skeleton } from "@/components/ui/skeleton";
 import { TextAreaField } from "@/components/ui/text-area-field";
 import { TextField } from "@/components/ui/text-field";
 import { conditionLabels } from "@/lib/format";
@@ -92,19 +93,23 @@ export function ListingDetailsFields({ form }: ListingDetailsFieldsProps) {
           <label htmlFor={categoryFieldId} className="text-sm font-medium">
             Category
           </label>
-          <select
-            id={categoryFieldId}
-            aria-invalid={errors.category ? true : undefined}
-            className="h-12 rounded-field border border-input bg-pine-surface/70 px-4 text-base text-foreground outline-none focus-visible:border-sprout focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive"
-            {...register("category")}
-          >
-            <option value="">Choose a category</option>
-            {categories?.map(({ slug, name }) => (
-              <option key={slug} value={slug}>
-                {name}
-              </option>
-            ))}
-          </select>
+          {categories ? (
+            <select
+              id={categoryFieldId}
+              aria-invalid={errors.category ? true : undefined}
+              className="h-12 rounded-field border border-input bg-pine-surface/70 px-4 text-base text-foreground outline-none focus-visible:border-sprout focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive"
+              {...register("category")}
+            >
+              <option value="">Choose a category</option>
+              {categories.map(({ slug, name }) => (
+                <option key={slug} value={slug}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <Skeleton className="h-12 rounded-field" />
+          )}
           {errors.category && (
             <p className="text-sm text-destructive">
               {errors.category.message}

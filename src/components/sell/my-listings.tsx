@@ -37,6 +37,7 @@ export function MyListings() {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
   } = useMyListings(status);
   const updateListing = useUpdateListing();
   const deleteListing = useDeleteListing();
@@ -136,6 +137,9 @@ export function MyListings() {
         </ul>
       )}
       {updateListing.isError && <FormAlert message={genericErrorMessage} />}
+      {isFetchNextPageError && (
+        <FormAlert message="More listings didn't load." />
+      )}
       {hasNextPage && (
         <Button
           variant="glass"
