@@ -75,6 +75,15 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
   }
 
   function action() {
+    if (status === "unknown") {
+      return (
+        <Button size="lg" className="flex-1" disabled>
+          <ShoppingBag aria-hidden="true" />
+          Add to cart
+        </Button>
+      );
+    }
+
     if (status !== "authenticated") {
       return (
         <Link

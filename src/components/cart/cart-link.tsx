@@ -17,7 +17,11 @@ export function CartLink() {
   return (
     <Link
       href="/cart"
-      aria-label={itemCount ? `Cart, ${itemCount} items` : "Cart"}
+      aria-label={
+        itemCount
+          ? `Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`
+          : "Cart"
+      }
       className={buttonVariants({
         variant: "ghost",
         size: "icon",
