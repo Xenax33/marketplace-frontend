@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Bell } from "lucide-react";
-
 import { GroveLogo } from "@/components/brand/grove-logo";
 import { CartLink } from "@/components/cart/cart-link";
 import { DesktopNav, DesktopNavView } from "@/components/layout/desktop-nav";
-import { buttonVariants } from "@/components/ui/button";
+import { NotificationsLink } from "@/components/notifications/notifications-link";
 
 export function AppHeader() {
   return (
@@ -22,13 +20,7 @@ export function AppHeader() {
           <DesktopNav />
         </Suspense>
         <div className="flex items-center gap-1">
-          <Link
-            href="/notifications"
-            aria-label="Notifications"
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          >
-            <Bell aria-hidden="true" />
-          </Link>
+          <NotificationsLink />
           <CartLink />
         </div>
       </div>
