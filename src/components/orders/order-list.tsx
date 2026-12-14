@@ -55,6 +55,7 @@ export function OrderList({ role }: { role: OrderRole }) {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
   } = useOrders(role);
   const orders = data?.pages.flatMap((page) => page.results);
 
@@ -128,6 +129,7 @@ export function OrderList({ role }: { role: OrderRole }) {
           })}
         </ul>
       )}
+      {isFetchNextPageError && <FormAlert message="More orders didn't load." />}
       {hasNextPage && (
         <Button
           variant="glass"

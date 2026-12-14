@@ -11,6 +11,8 @@ import { OrderActions } from "@/components/orders/order-actions";
 import { OrderStatusLabel } from "@/components/orders/order-status-label";
 import { OrderTimeline } from "@/components/orders/order-timeline";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { countryName } from "@/lib/countries";
@@ -57,7 +59,7 @@ export function OrderDetailView({
   params: Promise<{ id: string }>;
 }) {
   const orderId = Number(use(params).id);
-  const { data: order, error } = useOrder(role, orderId);
+  const { data: order, error, refetch } = useOrder(role, orderId);
   const back = backLinks[role];
 
   if (error instanceof ApiError && error.status === 404) {
@@ -69,6 +71,20 @@ export function OrderDetailView({
           <p className="text-muted-foreground">
             This order doesn&apos;t exist or isn&apos;t yours.
           </p>
+        </div>
+      </>
+    );
+  }
+
+  if (!order && error) {
+    return (
+      <>
+        <PageHeader title="Order" backHref={back.href} backLabel={back.label} />
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="This order didn't load." />
+          <Button variant="glass" onClick={() => void refetch()}>
+            Try again
+          </Button>
         </div>
       </>
     );
