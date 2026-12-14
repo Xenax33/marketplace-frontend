@@ -1,6 +1,8 @@
 import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
 import { z } from "zod";
 
+import { ApiError } from "@/lib/api/api-error";
+
 export const genericErrorMessage = "Something went wrong. Try again.";
 
 const apiErrorBodySchema = z.record(
@@ -30,4 +32,16 @@ export function applyApiErrors<TFieldValues extends FieldValues>(
       setError("root.serverError", { message });
     }
   }
+}
+
+export function applyMutationError<TFieldValues extends FieldValues>(
+  setError: UseFormSetError<TFieldValues>,
+  error: unknown,
+  fieldNames: readonly Path<TFieldValues>[],
+) {
+  applyApiErrors(
+    setError,
+    error instanceof ApiError ? error.body : null,
+    fieldNames,
+  );
 }
