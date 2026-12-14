@@ -84,6 +84,7 @@ export function NotificationsView() {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
   } = useNotifications(onlyUnread);
   const { data: unread } = useUnreadNotificationCount();
   const markRead = useMarkNotificationRead();
@@ -163,6 +164,9 @@ export function NotificationsView() {
             </li>
           ))}
         </ul>
+      )}
+      {isFetchNextPageError && (
+        <FormAlert message="More notifications didn't load." />
       )}
       {hasNextPage && (
         <Button
