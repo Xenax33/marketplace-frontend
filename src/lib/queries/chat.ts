@@ -5,10 +5,9 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { z } from "zod";
 
 import { useIsAuthenticated } from "@/hooks/use-session-status";
-import { ApiError, unwrap } from "@/lib/api/api-error";
+import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 import { nextPageNumber } from "@/lib/queries/listings";
@@ -208,29 +207,16 @@ export function useMarkConversationRead(conversationId: number) {
   });
 }
 
-const startedConversationSchema = z.object({ id: z.number() });
-
 export function useStartConversation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({
-      listingId,
-      body,
-    }: {
-      listingId: number;
-      body: string;
-    }) => {
-      const { data, error, response } = await api.POST("/api/conversations/", {
-        body: { listing: listingId, body },
-      });
-
-      if (!response.ok) {
-        throw new ApiError(response.status, error);
-      }
-
-      return startedConversationSchema.parse(data);
-    },
+    mutationFn: ({ listingId, body }: { listingId: number; body: string }) =>
+      unwrap(
+        api.POST("/api/conversations/", {
+          body: { listing: listingId, body },
+        }),
+      ),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: [...chatsQueryKey, "inbox"] }),
   });
