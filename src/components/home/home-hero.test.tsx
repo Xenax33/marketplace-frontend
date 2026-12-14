@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import HomePage from "@/app/(public)/page";
+import { HomeHero } from "@/components/home/home-hero";
 
-describe("HomePage", () => {
+describe("HomeHero", () => {
   it("shows the app name as the main heading", () => {
-    render(<HomePage />);
+    render(<HomeHero />);
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Grove" }),
@@ -13,7 +13,7 @@ describe("HomePage", () => {
   });
 
   it("links to browsing and selling", () => {
-    render(<HomePage />);
+    render(<HomeHero />);
 
     expect(
       screen.getByRole("link", { name: "Browse listings" }),
