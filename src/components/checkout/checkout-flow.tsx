@@ -16,7 +16,8 @@ import { OrderPlaced } from "@/components/checkout/order-placed";
 import type { PaymentChoice } from "@/components/checkout/payment-step";
 import { PaymentStep } from "@/components/checkout/payment-step";
 import { ReviewStep } from "@/components/checkout/review-step";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Address } from "@/lib/queries/addresses";
 import { useMyAddresses } from "@/lib/queries/addresses";
@@ -80,7 +81,7 @@ function Stepper({
 }
 
 export function CheckoutFlow() {
-  const { data: cart, refetch: refetchCart } = useCart();
+  const { data: cart, isError: isCartError, refetch: refetchCart } = useCart();
   const { data: addressPage } = useMyAddresses();
   const placeOrder = usePlaceOrder();
   const [step, setStep] = useState<CheckoutStep>(0);
@@ -96,6 +97,17 @@ export function CheckoutFlow() {
 
   if (placedOrders) {
     return <OrderPlaced orders={placedOrders} />;
+  }
+
+  if (!cart && isCartError) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="Your cart didn't load." />
+        <Button variant="glass" onClick={() => void refetchCart()}>
+          Try again
+        </Button>
+      </div>
+    );
   }
 
   if (!cart) {

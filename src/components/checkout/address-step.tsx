@@ -6,6 +6,7 @@ import { MapPin, Plus } from "lucide-react";
 
 import { AddressForm } from "@/components/addresses/address-form";
 import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Sheet } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useResetOnHide } from "@/hooks/use-reset-on-hide";
@@ -26,7 +27,7 @@ export function AddressStep({
   onContinue,
   error,
 }: AddressStepProps) {
-  const { data } = useMyAddresses();
+  const { data, isError, refetch } = useMyAddresses();
   const [isAdding, setIsAdding] = useState(false);
   const addresses = data?.results;
 
@@ -34,7 +35,15 @@ export function AddressStep({
 
   return (
     <div className="flex flex-col gap-4">
-      {!addresses && (
+      {!addresses && isError && (
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="Your addresses didn't load." />
+          <Button variant="glass" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        </div>
+      )}
+      {!addresses && !isError && (
         <div className="flex flex-col gap-3">
           <Skeleton className="h-24 rounded-card" />
           <Skeleton className="h-24 rounded-card" />
