@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatRelativeTime } from "@/lib/format";
+import { genericErrorMessage } from "@/lib/forms/apply-api-errors";
 import { notificationHref, notificationIcons } from "@/lib/notification-target";
 import type { Notification } from "@/lib/queries/notifications";
 import {
@@ -125,6 +126,7 @@ export function NotificationsView() {
           Unread
         </Button>
       </div>
+      {markAllRead.isError && <FormAlert message={genericErrorMessage} />}
       {isError && !notifications && (
         <div className="flex flex-col items-start gap-3">
           <FormAlert message="Notifications didn't load." />
