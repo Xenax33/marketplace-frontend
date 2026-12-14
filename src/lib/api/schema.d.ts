@@ -601,6 +601,8 @@ export interface components {
             country: components["schemas"]["CountryEnum"];
             is_default?: boolean;
         };
+        /** @enum {unknown} */
+        BlankEnum: "";
         BuyerOrder: {
             readonly id: number;
             status: components["schemas"]["OrderStatusEnum"];
@@ -1184,7 +1186,7 @@ export interface components {
          */
         OrderStatusEnum: "pending" | "confirmed" | "dispatched" | "delivered" | "cancelled";
         OrderStatusHistory: {
-            readonly from_status: components["schemas"]["OrderStatusEnum"];
+            readonly from_status: components["schemas"]["OrderStatusEnum"] | components["schemas"]["BlankEnum"];
             readonly to_status: components["schemas"]["OrderStatusEnum"];
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly changed_by: string;
@@ -1930,12 +1932,13 @@ export interface operations {
             };
         };
         responses: {
-            /** @description No response body */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
             };
         };
     };
