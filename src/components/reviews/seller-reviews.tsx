@@ -2,14 +2,33 @@
 
 import { Stars } from "@/components/reviews/stars";
 import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatRelativeTime } from "@/lib/format";
 import { useSellerReviews } from "@/lib/queries/reviews";
 
 export function SellerReviews({ username }: { username: string }) {
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useSellerReviews(username);
+  const {
+    data,
+    isError,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useSellerReviews(username);
   const reviews = data?.pages.flatMap((page) => page.results);
+
+  if (!reviews && isError) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="Reviews didn't load." />
+        <Button variant="glass" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
 
   if (!reviews) {
     return <Skeleton className="h-24 rounded-card" />;
@@ -47,6 +66,9 @@ export function SellerReviews({ username }: { username: string }) {
           </li>
         ))}
       </ul>
+      {isFetchNextPageError && (
+        <FormAlert message="More reviews didn't load." />
+      )}
       {hasNextPage && (
         <Button
           variant="glass"
