@@ -11,7 +11,10 @@ export async function PrefetchedListingFeed({
   filters?: ListingFilters;
 }) {
   const queryClient = createQueryClient();
-  await queryClient.prefetchInfiniteQuery(listingsFeedQueryOptions(filters));
+  await queryClient.prefetchInfiniteQuery({
+    ...listingsFeedQueryOptions(filters),
+    retry: false,
+  });
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

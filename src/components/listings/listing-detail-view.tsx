@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import type { LucideIcon } from "lucide-react";
 import {
@@ -15,7 +16,10 @@ import {
 
 import { ListingGallery } from "@/components/listings/listing-gallery";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
 import { conditionLabels, formatPrice, formatRelativeTime } from "@/lib/format";
 import { useCategoryName, useListing } from "@/lib/queries/listings";
@@ -54,8 +58,23 @@ export function ListingDetailSkeleton() {
 }
 
 export function ListingDetailView({ listingId }: { listingId: number }) {
-  const { data: listing } = useListing(listingId);
+  const { data: listing, error, refetch } = useListing(listingId);
   const categoryName = useCategoryName(listing?.category ?? "");
+
+  if (!listing && error instanceof ApiError && error.status === 404) {
+    notFound();
+  }
+
+  if (!listing && error) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <FormAlert message="This listing didn't load." />
+        <Button variant="glass" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
 
   if (!listing) {
     return <ListingDetailSkeleton />;

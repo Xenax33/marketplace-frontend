@@ -39,13 +39,14 @@ export function ListingFeed({
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
   } = useListingsFeed(filters);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
 
-    if (!sentinel || !hasNextPage) {
+    if (!sentinel || !hasNextPage || isFetchNextPageError) {
       return;
     }
 
@@ -62,7 +63,7 @@ export function ListingFeed({
     return () => {
       observer.disconnect();
     };
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  }, [hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage]);
 
   if (isError && !data) {
     return (
@@ -100,6 +101,9 @@ export function ListingFeed({
         ))}
       </ul>
       <div ref={sentinelRef} />
+      {isFetchNextPageError && (
+        <FormAlert message="More listings didn't load." />
+      )}
       {hasNextPage && (
         <Button
           variant="glass"

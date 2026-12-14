@@ -28,7 +28,8 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
       <div
         role="region"
         aria-label={`Photos of ${title}`}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto rounded-card"
+        tabIndex={0}
+        className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         onScroll={(event) => {
           const { scrollLeft, clientWidth } = event.currentTarget;
           setCurrentIndex(Math.round(scrollLeft / clientWidth));

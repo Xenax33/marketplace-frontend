@@ -25,7 +25,10 @@ async function PrefetchedListingDetail({
   const queryClient = createQueryClient();
 
   try {
-    await queryClient.fetchQuery(listingQueryOptions(listingId));
+    await queryClient.fetchQuery({
+      ...listingQueryOptions(listingId),
+      retry: false,
+    });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
