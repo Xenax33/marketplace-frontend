@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { formatPrice } from "@/lib/format";
 import { springs } from "@/lib/motion/springs";
+import type { Message } from "@/lib/queries/chat";
 import {
   useConversation,
   useMarkConversationRead,
@@ -46,6 +47,19 @@ export function ChatSkeleton() {
   );
 }
 
+function withoutDuplicates(messages: Message[]) {
+  const seenIds = new Set<number>();
+
+  return messages.filter(({ id }) => {
+    if (seenIds.has(id)) {
+      return false;
+    }
+
+    seenIds.add(id);
+    return true;
+  });
+}
+
 export function ChatView({ conversationId }: { conversationId: number }) {
   const { data: profile } = useMyProfile();
   const {
@@ -57,14 +71,17 @@ export function ChatView({ conversationId }: { conversationId: number }) {
   const sendMessage = useSendMessage(conversationId);
   const markRead = useMarkConversationRead(conversationId);
   const endRef = useRef<HTMLDivElement>(null);
+  const markedNewestIdRef = useRef<number | undefined>(undefined);
 
-  const newestFirst = history.data?.pages.flatMap((page) => page.results) ?? [];
+  const newestFirst = withoutDuplicates(
+    history.data?.pages.flatMap((page) => page.results) ?? [],
+  );
   const messages = newestFirst.toReversed();
   const newestId = newestFirst[0]?.id;
   const hasUnreadFromThem = newestFirst.some(
     (message) => !message.is_mine && !message.is_read,
   );
-  const { mutate: markConversationRead, isPending: isMarkingRead } = markRead;
+  const { mutate: markConversationRead } = markRead;
 
   useNewMessagePolling(conversationId, newestId);
 
@@ -74,22 +91,22 @@ export function ChatView({ conversationId }: { conversationId: number }) {
 
   useEffect(() => {
     function markReadIfVisible() {
-      if (
-        hasUnreadFromThem &&
-        !isMarkingRead &&
-        document.visibilityState === "visible"
-      ) {
+      if (hasUnreadFromThem && document.visibilityState === "visible") {
         markConversationRead();
       }
     }
 
-    markReadIfVisible();
+    if (markedNewestIdRef.current !== newestId) {
+      markedNewestIdRef.current = newestId;
+      markReadIfVisible();
+    }
+
     document.addEventListener("visibilitychange", markReadIfVisible);
 
     return () => {
       document.removeEventListener("visibilitychange", markReadIfVisible);
     };
-  }, [hasUnreadFromThem, isMarkingRead, markConversationRead]);
+  }, [hasUnreadFromThem, newestId, markConversationRead]);
 
   if (error instanceof ApiError && error.status === 404) {
     return (
