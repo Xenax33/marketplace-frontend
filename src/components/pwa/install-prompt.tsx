@@ -96,7 +96,7 @@ export function InstallPrompt() {
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={springs.sheet}
-      className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+4.75rem)] z-40 mx-auto flex max-w-lg items-center gap-3 rounded-sheet glass p-3 md:top-auto md:bottom-6"
+      className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+4.75rem)] z-40 mx-auto flex max-w-lg items-center gap-3 rounded-sheet glass p-3"
     >
       {offer.platform === "chromium" ? (
         <>
