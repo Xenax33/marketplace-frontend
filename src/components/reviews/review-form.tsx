@@ -66,6 +66,7 @@ export function ReviewForm({
         name="rating"
         render={({ field }) => (
           <StarRatingInput
+            ref={field.ref}
             value={field.value}
             onChange={field.onChange}
             error={errors.rating?.message}

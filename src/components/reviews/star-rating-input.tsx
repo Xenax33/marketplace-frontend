@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ref } from "react";
 import { useId } from "react";
 
 import { cn } from "cn";
@@ -14,14 +15,18 @@ type StarRatingInputProps = {
   value: number;
   onChange: (rating: number) => void;
   error?: string;
+  ref?: Ref<HTMLInputElement>;
 };
 
 export function StarRatingInput({
   value,
   onChange,
   error,
+  ref,
 }: StarRatingInputProps) {
   const name = useId();
+  const errorId = useId();
+  const focusTarget = value > 0 ? value : 1;
 
   return (
     <fieldset className="flex flex-col gap-1.5">
@@ -37,10 +42,12 @@ export function StarRatingInput({
               className="flex size-11 cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             >
               <input
+                ref={rating === focusTarget ? ref : undefined}
                 type="radio"
                 name={name}
                 value={rating}
                 checked={value === rating}
+                aria-describedby={error ? errorId : undefined}
                 onChange={() => onChange(rating)}
                 className="sr-only"
               />
@@ -68,7 +75,11 @@ export function StarRatingInput({
           {value > 0 ? ratingLabels[value - 1] : "Tap a star"}
         </span>
       </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </fieldset>
   );
 }
