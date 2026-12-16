@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal } from "lucide-react";
 
-import { ListingFeed } from "@/components/listings/listing-feed";
+import { ProductFeed } from "@/components/products/product-feed";
 import type { Refinements } from "@/components/search/filters-form";
 import { FiltersForm } from "@/components/search/filters-form";
 import { Button } from "@/components/ui/button";
@@ -15,18 +15,18 @@ import { useResetOnHide } from "@/hooks/use-reset-on-hide";
 import {
   countRefinements,
   definedFilters,
-  parseListingFilters,
+  parseProductFilters,
   toSearchParams,
-} from "@/lib/listing-search-params";
-import type { ListingFilters } from "@/lib/queries/listings";
-import { categoriesQueryOptions } from "@/lib/queries/listings";
+} from "@/lib/product-search-params";
+import type { ProductFilters } from "@/lib/queries/products";
+import { categoriesQueryOptions } from "@/lib/queries/products";
 
 export function SearchView() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const filters = definedFilters(
-    parseListingFilters(new URLSearchParams(searchParams.toString())),
+    parseProductFilters(new URLSearchParams(searchParams.toString())),
   );
   const { data: categories } = useQuery(categoriesQueryOptions);
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
@@ -34,7 +34,7 @@ export function SearchView() {
 
   useResetOnHide(() => setIsFilterSheetOpen(false));
 
-  function updateFilters(changes: Partial<ListingFilters>) {
+  function updateFilters(changes: Partial<ProductFilters>) {
     const query = toSearchParams({ ...filters, ...changes }).toString();
     router.replace(query ? `${pathname}?${query}` : pathname, {
       scroll: false,
@@ -43,7 +43,7 @@ export function SearchView() {
 
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6">
-      <h1 className="sr-only">Search listings</h1>
+      <h1 className="sr-only">Search products</h1>
       <form
         role="search"
         className="flex gap-2"
@@ -59,7 +59,7 @@ export function SearchView() {
         }}
       >
         <label className="relative flex-1">
-          <span className="sr-only">Search listings</span>
+          <span className="sr-only">Search products</span>
           <Search
             className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-lichen"
             aria-hidden="true"
@@ -120,10 +120,10 @@ export function SearchView() {
           </Button>
         ))}
       </div>
-      <ListingFeed
+      <ProductFeed
         filters={filters}
         showResultCount
-        emptyMessage="No listings match. Try another word or fewer filters."
+        emptyMessage="No products match. Try another word or fewer filters."
       />
       <Sheet
         open={isFilterSheetOpen}

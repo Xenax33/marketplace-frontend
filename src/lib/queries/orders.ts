@@ -10,7 +10,7 @@ import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 import type { OrderRole, OrderStatus } from "@/lib/order-status";
-import { nextPageNumber } from "@/lib/queries/listings";
+import { nextPageNumber } from "@/lib/queries/products";
 
 export type OrderSummary = components["schemas"]["OrderList"];
 export type OrderDetail = components["schemas"]["BuyerOrder"];
@@ -81,8 +81,8 @@ export function useChangeOrderStatus(role: OrderRole, id: number) {
       Promise.all(
         [
           ordersQueryKey[role],
-          ["listings"],
-          ["my-listings"],
+          ["products"],
+          ["my-products"],
           ["notifications"],
         ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
       ),

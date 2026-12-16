@@ -9,8 +9,8 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 import { conditionLabels } from "@/lib/format";
-import { sortOptions } from "@/lib/listing-search-params";
-import type { ListingFilters } from "@/lib/queries/listings";
+import { sortOptions } from "@/lib/product-search-params";
+import type { ProductFilters } from "@/lib/queries/products";
 
 const optionalAmount = z
   .string()
@@ -47,11 +47,11 @@ type FiltersFormInput = z.input<typeof filtersFormSchema>;
 type FiltersFormOutput = z.output<typeof filtersFormSchema>;
 
 export type Refinements = Pick<
-  ListingFilters,
+  ProductFilters,
   "min_price" | "max_price" | "city" | "condition" | "ordering"
 >;
 
-function toFormValues(filters: ListingFilters): FiltersFormInput {
+function toFormValues(filters: ProductFilters): FiltersFormInput {
   return {
     min_price: filters.min_price?.toString() ?? "",
     max_price: filters.max_price?.toString() ?? "",
@@ -62,7 +62,7 @@ function toFormValues(filters: ListingFilters): FiltersFormInput {
 }
 
 type FiltersFormProps = {
-  filters: ListingFilters;
+  filters: ProductFilters;
   onApply: (refinements: Refinements) => void;
 };
 

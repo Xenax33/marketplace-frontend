@@ -12,7 +12,7 @@ const messagesUrl = `${backend}/api/conversations/4/messages/`;
 
 const conversation = {
   id: 4,
-  listing: {
+  product: {
     id: 9,
     title: "Road bike",
     price: "350.00",

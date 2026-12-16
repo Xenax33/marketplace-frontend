@@ -13,37 +13,36 @@ import { TextAreaField } from "@/components/ui/text-area-field";
 import { TextField } from "@/components/ui/text-field";
 import { applyMutationError } from "@/lib/forms/apply-api-errors";
 import { dirtyValues } from "@/lib/forms/dirty-values";
-import type { MyProfile } from "@/lib/queries/profile";
+import { optionalPhoneNumberSchema } from "@/lib/phone";
+import type { Me } from "@/lib/queries/profile";
 import { useUpdateProfile } from "@/lib/queries/profile";
 
 const profileFormSchema = z.object({
   username: z.string().trim().min(1, "Choose a username."),
   first_name: z.string().trim(),
   last_name: z.string().trim(),
-  email: z.union([
-    z.literal(""),
-    z.email("Enter a valid email address, like name@example.com."),
-  ]),
+  phone_number: optionalPhoneNumberSchema,
   bio: z.string().trim(),
 });
 
-type ProfileFormValues = z.infer<typeof profileFormSchema>;
+type ProfileFormInput = z.input<typeof profileFormSchema>;
+type ProfileFormValues = z.output<typeof profileFormSchema>;
 
 const profileFields = Object.keys(
   profileFormSchema.shape,
 ) as (keyof ProfileFormValues)[];
 
-function toFormValues(profile: MyProfile): ProfileFormValues {
+function toFormValues(profile: Me): ProfileFormInput {
   return {
     username: profile.username,
     first_name: profile.first_name ?? "",
     last_name: profile.last_name ?? "",
-    email: profile.email ?? "",
+    phone_number: profile.phone_number ?? "",
     bio: profile.bio ?? "",
   };
 }
 
-export function ProfileForm({ profile }: { profile: MyProfile }) {
+export function ProfileForm({ profile }: { profile: Me }) {
   const updateProfile = useUpdateProfile();
   const [savedMessage, setSavedMessage] = useState<string>();
   const {
@@ -52,7 +51,7 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
     reset,
     setError,
     formState: { errors, isDirty, isSubmitting, dirtyFields },
-  } = useForm<ProfileFormValues>({
+  } = useForm<ProfileFormInput, unknown, ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: toFormValues(profile),
   });
@@ -99,11 +98,19 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
         />
       </div>
       <TextField
-        label="Email (optional)"
+        label="Email"
         type="email"
-        autoComplete="email"
-        error={errors.email?.message}
-        {...register("email")}
+        value={profile.email}
+        readOnly
+        className="text-muted-foreground"
+      />
+      <TextField
+        label="Phone number (optional)"
+        type="tel"
+        autoComplete="tel"
+        placeholder="0300 1234567"
+        error={errors.phone_number?.message}
+        {...register("phone_number")}
       />
       <TextAreaField
         label="Bio"

@@ -7,7 +7,7 @@ import { sessionStore } from "@/lib/session/session-store";
 
 const accessResponseSchema = z.object({ access: z.string() });
 
-export type OtpVerifyBody = { phone_number: string; otp: string };
+export type OtpVerifyBody = { email: string; otp: string };
 
 let inFlightRefresh: Promise<string | null> | null = null;
 

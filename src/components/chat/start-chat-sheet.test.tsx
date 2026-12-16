@@ -18,7 +18,7 @@ function renderSheet() {
     <StartChatSheet
       open
       onOpenChange={vi.fn()}
-      listingId={9}
+      productId={9}
       sellerUsername="ali"
     />,
   );
@@ -50,7 +50,7 @@ describe("StartChatSheet", () => {
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/chats/4"));
     expect(sentBody).toEqual({
-      listing: 9,
+      product: 9,
       body: "Hi, is this still available?",
     });
   });
@@ -59,7 +59,7 @@ describe("StartChatSheet", () => {
     server.use(
       http.post(conversationsUrl, () =>
         HttpResponse.json(
-          { listing: ["You can't start a chat about your own listing."] },
+          { product: ["You can't start a chat about your own product."] },
           { status: 400 },
         ),
       ),
@@ -71,7 +71,7 @@ describe("StartChatSheet", () => {
     );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "You can't start a chat about your own listing.",
+      "You can't start a chat about your own product.",
     );
     expect(router.push).not.toHaveBeenCalled();
   });

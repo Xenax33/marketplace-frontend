@@ -43,7 +43,7 @@ export function DeleteAccountButton() {
         open={isConfirming}
         onOpenChange={setIsConfirming}
         title="Delete your account?"
-        description="Your profile and listings will be hidden from everyone. Log in again with the same phone number to restore them."
+        description="Your profile and products will be hidden from everyone. Log in again with the same email to restore them."
         confirmLabel="Delete account"
         pendingLabel="Deleting…"
         isPending={deleteAccount.isPending}

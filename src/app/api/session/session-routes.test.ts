@@ -33,7 +33,7 @@ describe("POST /api/session/login-verify", () => {
 
     const response = await loginVerify(
       sessionRequest("login-verify", {
-        body: { phone_number: "+923001234567", otp: "123456" },
+        body: { email: "sara@example.com", otp: "123456" },
       }),
     );
 
@@ -62,7 +62,7 @@ describe("POST /api/session/login-verify", () => {
 
     const response = await loginVerify(
       sessionRequest("login-verify", {
-        body: { phone_number: "+923001234567", otp: "000000" },
+        body: { email: "sara@example.com", otp: "000000" },
       }),
     );
 

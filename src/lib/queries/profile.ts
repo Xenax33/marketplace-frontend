@@ -7,8 +7,8 @@ import { toFormData } from "@/lib/api/form-data";
 import { publicApi } from "@/lib/api/public-client";
 import type { components } from "@/lib/api/schema";
 
-export type MyProfile = components["schemas"]["MyProfile"];
-export type ProfileChanges = components["schemas"]["PatchedMyProfileRequest"];
+export type Me = components["schemas"]["Me"];
+export type ProfileChanges = components["schemas"]["PatchedMeRequest"];
 
 export const myProfileQueryKey = ["profile", "me"] as const;
 
@@ -37,7 +37,7 @@ export function usePublicProfile(username: string) {
 function useSaveProfileResult() {
   const queryClient = useQueryClient();
 
-  return (profile: MyProfile) => {
+  return (profile: Me) => {
     queryClient.setQueryData(myProfileQueryKey, profile);
   };
 }

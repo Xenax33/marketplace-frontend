@@ -19,8 +19,8 @@ const order: OrderSummary = {
   items: [
     {
       id: 1,
-      listing: 9,
-      listing_title: "Road bike",
+      product: 9,
+      product_title: "Road bike",
       unit_price: "350.00",
       quantity: 1,
       subtotal: "350.00",

@@ -27,7 +27,7 @@ function EmptyCart() {
         Find something you like and add it here.
       </p>
       <Link href="/search" className={buttonVariants()}>
-        Browse listings
+        Browse products
       </Link>
     </div>
   );

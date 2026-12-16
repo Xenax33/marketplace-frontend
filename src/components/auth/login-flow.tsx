@@ -13,27 +13,25 @@ import { FormAlert } from "@/components/ui/form-alert";
 import { TextField } from "@/components/ui/text-field";
 import { publicApi } from "@/lib/api/public-client";
 import { toRequestResult } from "@/lib/api/request-result";
+import { emailSchema } from "@/lib/email";
 import { applyApiErrors } from "@/lib/forms/apply-api-errors";
-import { phoneNumberSchema } from "@/lib/phone";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 import { verifyOtp } from "@/lib/session/session-client";
 
-const loginFormSchema = z.object({ phone_number: phoneNumberSchema });
+const loginFormSchema = z.object({ email: emailSchema });
 
 type LoginFormInput = z.input<typeof loginFormSchema>;
 type LoginFormOutput = z.output<typeof loginFormSchema>;
 
-function sendLoginCode(phoneNumber: string) {
+function sendLoginCode(email: string) {
   return toRequestResult(
-    publicApi.POST("/api/auth/login/", {
-      body: { phone_number: phoneNumber },
-    }),
+    publicApi.POST("/api/auth/login/", { body: { email } }),
   );
 }
 
 export function LoginFlow() {
   const router = useRouter();
-  const [phoneNumber, setPhoneNumber] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -43,13 +41,13 @@ export function LoginFlow() {
     resolver: zodResolver(loginFormSchema),
   });
 
-  async function requestCode({ phone_number }: LoginFormOutput) {
-    const result = await sendLoginCode(phone_number);
+  async function requestCode(submitted: LoginFormOutput) {
+    const result = await sendLoginCode(submitted.email);
 
     if (result.ok) {
-      setPhoneNumber(phone_number);
+      setEmail(submitted.email);
     } else {
-      applyApiErrors(setError, result.errorBody, ["phone_number"]);
+      applyApiErrors(setError, result.errorBody, ["email"]);
     }
   }
 
@@ -58,17 +56,15 @@ export function LoginFlow() {
     router.replace(safeRedirectPath(next));
   }
 
-  if (phoneNumber) {
+  if (email) {
     return (
       <OtpStep
-        phoneNumber={phoneNumber}
+        email={email}
         submitLabel="Verify and log in"
-        onVerify={(otp) =>
-          verifyOtp("login", { phone_number: phoneNumber, otp })
-        }
+        onVerify={(otp) => verifyOtp("login", { email, otp })}
         onVerified={goToNextPage}
-        onResend={() => sendLoginCode(phoneNumber)}
-        onChangeNumber={() => setPhoneNumber(null)}
+        onResend={() => sendLoginCode(email)}
+        onChangeEmail={() => setEmail(null)}
       />
     );
   }
@@ -80,12 +76,13 @@ export function LoginFlow() {
       className="flex flex-col gap-4"
     >
       <TextField
-        label="Phone number"
-        type="tel"
-        autoComplete="tel"
-        placeholder="0300 1234567"
-        error={errors.phone_number?.message}
-        {...register("phone_number")}
+        label="Email"
+        type="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        placeholder="you@example.com"
+        error={errors.email?.message}
+        {...register("email")}
       />
       <FormAlert message={errors.root?.serverError?.message} />
       <Button type="submit" size="lg" disabled={isSubmitting}>

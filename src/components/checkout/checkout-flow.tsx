@@ -19,8 +19,7 @@ import { ReviewStep } from "@/components/checkout/review-step";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Address } from "@/lib/queries/addresses";
-import { useMyAddresses } from "@/lib/queries/addresses";
+import { useMyAddress } from "@/lib/queries/address";
 import { useCart } from "@/lib/queries/cart";
 import type { PlacedOrder } from "@/lib/queries/checkout";
 import { usePlaceOrder } from "@/lib/queries/checkout";
@@ -82,18 +81,13 @@ function Stepper({
 
 export function CheckoutFlow() {
   const { data: cart, isError: isCartError, refetch: refetchCart } = useCart();
-  const { data: addressPage } = useMyAddresses();
+  const { data: address } = useMyAddress();
   const placeOrder = usePlaceOrder();
   const [step, setStep] = useState<CheckoutStep>(0);
-  const [chosenAddress, setChosenAddress] = useState<Address | null>(null);
   const [method, setMethod] = useState<"cod" | "card">("cod");
   const [payment, setPayment] = useState<PaymentChoice | null>(null);
   const [failure, setFailure] = useState<CheckoutFailure | null>(null);
   const [placedOrders, setPlacedOrders] = useState<PlacedOrder[] | null>(null);
-
-  const defaultAddress =
-    addressPage?.results.find((address) => address.is_default) ?? null;
-  const address = chosenAddress ?? defaultAddress;
 
   if (placedOrders) {
     return <OrderPlaced orders={placedOrders} />;
@@ -148,7 +142,6 @@ export function CheckoutFlow() {
 
     try {
       const { orders } = await placeOrder.mutateAsync({
-        address: address.id,
         payment_method: payment.method,
         card: payment.method === "card" ? payment.card : undefined,
         expected_total: cart.total,
@@ -173,12 +166,7 @@ export function CheckoutFlow() {
     <div className="flex flex-col gap-6">
       <Stepper current={step} onGoTo={goTo} />
       {step === 0 && (
-        <AddressStep
-          selectedId={address?.id ?? null}
-          onSelect={setChosenAddress}
-          onContinue={() => goTo(1)}
-          error={stepError}
-        />
+        <AddressStep onContinue={() => goTo(1)} error={stepError} />
       )}
       {step === 1 && (
         <PaymentStep

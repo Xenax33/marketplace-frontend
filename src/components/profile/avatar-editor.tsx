@@ -13,7 +13,7 @@ import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
 import { genericErrorMessage } from "@/lib/forms/apply-api-errors";
 import { acceptedImageTypes, validateImage } from "@/lib/images";
-import type { MyProfile } from "@/lib/queries/profile";
+import type { Me } from "@/lib/queries/profile";
 import { useRemoveAvatar, useUploadAvatar } from "@/lib/queries/profile";
 
 const avatarErrorSchema = z.object({ avatar: z.array(z.string()) });
@@ -26,7 +26,7 @@ function avatarErrorMessage(error: unknown) {
   return parsed.success ? parsed.data.avatar.join(" ") : genericErrorMessage;
 }
 
-export function AvatarEditor({ profile }: { profile: MyProfile }) {
+export function AvatarEditor({ profile }: { profile: Me }) {
   const uploadAvatar = useUploadAvatar();
   const removeAvatar = useRemoveAvatar();
   const [errorMessage, setErrorMessage] = useState<string>();

@@ -3,14 +3,14 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { PhotoManager } from "@/components/sell/photo-manager";
-import type { MyListing } from "@/lib/queries/my-listings";
+import type { MyProduct } from "@/lib/queries/my-products";
 import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
-const imagesUrl = "http://localhost:8000/api/my-listings/31/images";
+const imagesUrl = "http://localhost:8000/api/my-products/31/images";
 
-const listing: MyListing = {
+const product: MyProduct = {
   id: 31,
   title: "Road bike",
   description: "Aluminium frame.",
@@ -21,9 +21,21 @@ const listing: MyListing = {
   category: "sports-hobbies",
   status: "active",
   images: [
-    { id: 10, image: "https://res.cloudinary.com/demo/front.png", position: 0 },
-    { id: 11, image: "https://res.cloudinary.com/demo/side.png", position: 1 },
-    { id: 12, image: "https://res.cloudinary.com/demo/back.png", position: 2 },
+    {
+      id: 10,
+      image: "http://localhost:8000/media/products/front.png",
+      position: 0,
+    },
+    {
+      id: 11,
+      image: "http://localhost:8000/media/products/side.png",
+      position: 1,
+    },
+    {
+      id: 12,
+      image: "http://localhost:8000/media/products/back.png",
+      position: 2,
+    },
   ],
   created_at: "2026-12-11T10:00:00Z",
   updated_at: "2026-12-11T10:00:00Z",
@@ -46,7 +58,7 @@ describe("PhotoManager", () => {
         return HttpResponse.json({ id: Number(params.imageId), position: 0 });
       }),
     );
-    const { user } = renderWithProviders(<PhotoManager listing={listing} />);
+    const { user } = renderWithProviders(<PhotoManager product={product} />);
 
     await user.click(
       screen.getByRole("button", { name: "Move photo 2 earlier" }),
@@ -62,7 +74,7 @@ describe("PhotoManager", () => {
   it("keeps the last photo", () => {
     renderWithProviders(
       <PhotoManager
-        listing={{ ...listing, images: listing.images.slice(0, 1) }}
+        product={{ ...product, images: product.images.slice(0, 1) }}
       />,
     );
 

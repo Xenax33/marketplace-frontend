@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { parsePhoneNumberFromString } from "libphonenumber-js";
 import { useAnimate, useReducedMotion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -25,21 +24,21 @@ const otpFormSchema = z.object({
 type OtpFormValues = z.infer<typeof otpFormSchema>;
 
 type OtpStepProps = {
-  phoneNumber: string;
+  email: string;
   submitLabel: string;
   onVerify: (otp: string) => Promise<RequestResult>;
   onVerified: () => void;
   onResend: () => Promise<RequestResult>;
-  onChangeNumber: () => void;
+  onChangeEmail: () => void;
 };
 
 export function OtpStep({
-  phoneNumber,
+  email,
   submitLabel,
   onVerify,
   onVerified,
   onResend,
-  onChangeNumber,
+  onChangeEmail,
 }: OtpStepProps) {
   const [fieldScope, animate] = useAnimate<HTMLDivElement>();
   const prefersReducedMotion = useReducedMotion();
@@ -51,10 +50,6 @@ export function OtpStep({
     clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<OtpFormValues>({ resolver: zodResolver(otpFormSchema) });
-
-  const displayNumber =
-    parsePhoneNumberFromString(phoneNumber)?.formatInternational() ??
-    phoneNumber;
 
   function shakeField() {
     if (prefersReducedMotion) {
@@ -99,7 +94,7 @@ export function OtpStep({
     >
       <p className="text-sm text-muted-foreground">
         We sent a 6-digit code to{" "}
-        <span className="font-medium text-foreground">{displayNumber}</span>.
+        <span className="font-medium break-all text-foreground">{email}</span>.
       </p>
       <div ref={fieldScope}>
         <TextField
@@ -117,8 +112,8 @@ export function OtpStep({
         {isSubmitting ? "Verifying…" : submitLabel}
       </Button>
       <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="ghost" onClick={onChangeNumber}>
-          Change number
+        <Button type="button" variant="ghost" onClick={onChangeEmail}>
+          Change email
         </Button>
         <Button
           type="button"

@@ -124,10 +124,10 @@ export function OrderDetailView({
           {order.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3">
               <Link
-                href={`/listings/${item.listing}`}
+                href={`/products/${item.product}`}
                 className="truncate underline-offset-4 hover:underline"
               >
-                {item.quantity} × {item.listing_title}
+                {item.quantity} × {item.product_title}
               </Link>
               <span className="shrink-0 tabular-nums">
                 {formatPrice(item.subtotal)}

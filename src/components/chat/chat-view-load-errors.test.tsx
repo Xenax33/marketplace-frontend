@@ -15,7 +15,7 @@ const retryTimeout = { timeout: 6000 };
 
 const conversation: Conversation = {
   id: 4,
-  listing: {
+  product: {
     id: 9,
     title: "Road bike",
     price: "350.00",

@@ -18,7 +18,6 @@ const messages = z.array(z.string());
 const checkoutErrorSchema = z.object({
   detail: z.string().optional(),
   non_field_errors: messages.optional(),
-  address: messages.optional(),
   card: z
     .union([
       messages,
@@ -50,10 +49,6 @@ export function describeCheckoutFailure(error: unknown): CheckoutFailure {
       message: body.detail ?? "Your cart changed. Please review it.",
       cartChanged: true,
     };
-  }
-
-  if (body.address) {
-    return { step: 0, message: joined(body.address) };
   }
 
   if (Array.isArray(body.card)) {

@@ -16,7 +16,7 @@ describe("HomeHero", () => {
     render(<HomeHero />);
 
     expect(
-      screen.getByRole("link", { name: "Browse listings" }),
+      screen.getByRole("link", { name: "Browse products" }),
     ).toHaveAttribute("href", "/search");
     expect(screen.getByRole("link", { name: "Sell an item" })).toHaveAttribute(
       "href",

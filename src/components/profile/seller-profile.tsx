@@ -2,7 +2,7 @@
 
 import { CalendarDays, UserX } from "lucide-react";
 
-import { ListingFeed } from "@/components/listings/listing-feed";
+import { ProductFeed } from "@/components/products/product-feed";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { SellerReviews } from "@/components/reviews/seller-reviews";
 import { RatingSummary } from "@/components/reviews/stars";
@@ -84,10 +84,10 @@ export function SellerProfile({ username }: { username: string }) {
         Member since {memberSinceFormat.format(new Date(profile.date_joined))}
       </p>
       {profile.bio && <p className="max-w-prose">{profile.bio}</p>}
-      <h2 className="pt-4 text-2xl font-bold tracking-tight">Listings</h2>
-      <ListingFeed
+      <h2 className="pt-4 text-2xl font-bold tracking-tight">Products</h2>
+      <ProductFeed
         filters={{ seller: profile.username }}
-        emptyMessage="No active listings right now."
+        emptyMessage="No active products right now."
       />
       <h2 className="pt-4 text-2xl font-bold tracking-tight">Reviews</h2>
       <SellerReviews username={profile.username} />

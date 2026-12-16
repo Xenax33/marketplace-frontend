@@ -3,14 +3,15 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { AvatarEditor } from "@/components/profile/avatar-editor";
-import type { MyProfile } from "@/lib/queries/profile";
+import type { Me } from "@/lib/queries/profile";
 import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
 const profileUrl = "http://localhost:8000/api/users/me/";
 
-const profile: MyProfile = {
+const profile: Me = {
+  email: "saad@example.com",
   phone_number: "+923001234567",
   username: "saad",
   avatar: null,
@@ -35,7 +36,7 @@ describe("AvatarEditor", () => {
         uploadedPart = await request.text();
         return HttpResponse.json({
           ...profile,
-          avatar: "https://res.cloudinary.com/demo/avatar.png",
+          avatar: "http://localhost:8000/media/avatars/avatar.png",
         });
       }),
     );

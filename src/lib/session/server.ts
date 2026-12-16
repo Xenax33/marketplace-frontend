@@ -10,7 +10,8 @@ import {
   sessionFlagCookieName,
 } from "@/lib/session/cookies";
 
-type TokenPair = components["schemas"]["TokenPair"];
+type TokenPair =
+  components["schemas"]["SignupVerify"] | components["schemas"]["LoginVerify"];
 
 type BackendResult = {
   data?: TokenPair;
@@ -21,7 +22,7 @@ type BackendResult = {
 const refreshTokenMaxAgeSeconds = 7 * 24 * 60 * 60;
 
 const otpVerifyBodySchema = z.object({
-  phone_number: z.string(),
+  email: z.string(),
   otp: z.string(),
 });
 

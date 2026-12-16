@@ -9,7 +9,7 @@ import { useIsAuthenticated } from "@/hooks/use-session-status";
 import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import { nextPageNumber } from "@/lib/queries/listings";
+import { nextPageNumber } from "@/lib/queries/products";
 
 export type Notification = components["schemas"]["Notification"];
 export type NotificationType = components["schemas"]["NotificationTypeEnum"];
@@ -41,7 +41,7 @@ export function useNotifications(onlyUnread: boolean) {
           params: {
             query: {
               page: pageParam,
-              is_read: onlyUnread ? false : undefined,
+              is_read: onlyUnread ? "false" : undefined,
             },
           },
         }),

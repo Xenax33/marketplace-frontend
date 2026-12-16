@@ -10,8 +10,8 @@ import { useIsAuthenticated } from "@/hooks/use-session-status";
 import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import { nextPageNumber } from "@/lib/queries/listings";
 import { notificationsQueryKey } from "@/lib/queries/notifications";
+import { nextPageNumber } from "@/lib/queries/products";
 
 export type Conversation = components["schemas"]["Conversation"];
 export type Message = components["schemas"]["Message"];
@@ -211,10 +211,10 @@ export function useStartConversation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ listingId, body }: { listingId: number; body: string }) =>
+    mutationFn: ({ productId, body }: { productId: number; body: string }) =>
       unwrap(
         api.POST("/api/conversations/", {
-          body: { listing: listingId, body },
+          body: { product: productId, body },
         }),
       ),
     onSuccess: () =>

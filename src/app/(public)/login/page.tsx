@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <AuthCard
       title="Log in"
-      description="We'll text a 6-digit code to your phone."
+      description="We'll email you a 6-digit code."
       footer={
         <>
           New to Grove?{" "}

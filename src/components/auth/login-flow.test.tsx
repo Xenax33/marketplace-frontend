@@ -25,7 +25,7 @@ function renderLoginFlow() {
 }
 
 async function requestCode(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(screen.getByLabelText("Phone number"), "0300-1234567");
+  await user.type(screen.getByLabelText("Email"), " Sara@Example.com");
   await user.click(screen.getByRole("button", { name: "Send code" }));
 }
 
@@ -35,7 +35,7 @@ describe("LoginFlow", () => {
     sessionStore.setAnonymous();
   });
 
-  it("sends the normalised number, then logs in with the code", async () => {
+  it("sends the normalised email, then logs in with the code", async () => {
     let sentBody: unknown = null;
     server.use(
       http.post(sendCodeUrl, async ({ request }) => {
@@ -53,20 +53,16 @@ describe("LoginFlow", () => {
     );
     await user.click(screen.getByRole("button", { name: "Verify and log in" }));
 
-    expect(sentBody).toEqual({ phone_number: "+923001234567" });
+    expect(sentBody).toEqual({ email: "sara@example.com" });
     expect(sessionStore.getAccessToken()).toBe("access-1");
     expect(router.replace).toHaveBeenCalledWith("/");
   });
 
-  it("shows the API's message on the phone field", async () => {
+  it("shows the API's message on the email field", async () => {
     server.use(
       http.post(sendCodeUrl, () =>
         HttpResponse.json(
-          {
-            phone_number: [
-              "No account found with this phone number. Please sign up.",
-            ],
-          },
+          { email: ["No account found with this email. Please sign up."] },
           { status: 400 },
         ),
       ),
@@ -77,10 +73,10 @@ describe("LoginFlow", () => {
 
     expect(
       await screen.findByText(
-        "No account found with this phone number. Please sign up.",
+        "No account found with this email. Please sign up.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Phone number")).toHaveAttribute(
+    expect(screen.getByLabelText("Email")).toHaveAttribute(
       "aria-invalid",
       "true",
     );
@@ -113,14 +109,14 @@ describe("LoginFlow", () => {
     expect(router.replace).not.toHaveBeenCalled();
   });
 
-  it("validates the number before calling the API", async () => {
+  it("validates the email before calling the API", async () => {
     const user = renderLoginFlow();
 
-    await user.type(screen.getByLabelText("Phone number"), "123");
+    await user.type(screen.getByLabelText("Email"), "sara@");
     await user.click(screen.getByRole("button", { name: "Send code" }));
 
     expect(
-      await screen.findByText(/Enter a valid phone number/),
+      await screen.findByText("Enter a valid email, like you@example.com."),
     ).toBeInTheDocument();
   });
 });

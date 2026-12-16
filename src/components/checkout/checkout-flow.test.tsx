@@ -21,7 +21,7 @@ const cart: Cart = {
           subtotal: "700.00",
           is_available: true,
           unavailable_reason: null,
-          listing: {
+          product: {
             id: 9,
             title: "Road bike",
             price: "350.00",
@@ -67,21 +67,13 @@ describe("CheckoutFlow", () => {
     sessionStore.setAuthenticated("access");
     server.use(
       http.get(`${backend}/api/cart/`, () => HttpResponse.json(cart)),
-      http.get(`${backend}/api/addresses/`, () =>
+      http.get(`${backend}/api/users/me/address/`, () =>
         HttpResponse.json({
-          count: 1,
-          next: null,
-          results: [
-            {
-              id: 7,
-              full_name: "Saad Akbar",
-              phone_number: "+923001234567",
-              line1: "House 12",
-              city: "Lahore",
-              country: "PK",
-              is_default: true,
-            },
-          ],
+          full_name: "Saad Akbar",
+          phone_number: "+923001234567",
+          line1: "House 12",
+          city: "Lahore",
+          country: "PK",
         }),
       ),
     );
@@ -91,7 +83,7 @@ describe("CheckoutFlow", () => {
     sessionStore.setAnonymous();
   });
 
-  it("places a cash-on-delivery order to the default address", async () => {
+  it("places a cash-on-delivery order to the buyer's address", async () => {
     server.use(
       http.post(`${backend}/api/checkout/`, async ({ request }) => {
         checkoutBody = await request.json();
@@ -101,8 +93,8 @@ describe("CheckoutFlow", () => {
     const { user } = renderWithProviders(<CheckoutFlow />);
 
     expect(
-      await screen.findByRole("radio", { name: /Saad Akbar/ }),
-    ).toBeChecked();
+      await screen.findByRole("region", { name: "Delivery address" }),
+    ).toHaveTextContent("Saad Akbar");
     await reachReview(user);
     await user.click(screen.getByRole("button", { name: "Review order" }));
     await user.click(screen.getByRole("button", { name: "Place order" }));
@@ -111,7 +103,6 @@ describe("CheckoutFlow", () => {
       await screen.findByRole("heading", { name: "Order placed" }),
     ).toBeInTheDocument();
     expect(checkoutBody).toEqual({
-      address: 7,
       payment_method: "cod",
       expected_total: "700.00",
     });

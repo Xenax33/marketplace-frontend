@@ -25,9 +25,9 @@ type MenuItem = { href: string; label: string; icon: LucideIcon };
 
 const menuItems: MenuItem[] = [
   { href: "/account/profile", label: "Edit profile", icon: UserPen },
-  { href: "/account/addresses", label: "Addresses", icon: MapPin },
+  { href: "/account/address", label: "Address", icon: MapPin },
   { href: "/orders", label: "My orders", icon: Package },
-  { href: "/my-listings", label: "My listings", icon: Store },
+  { href: "/my-products", label: "My products", icon: Store },
   { href: "/sales", label: "Sales", icon: ReceiptText },
 ];
 
