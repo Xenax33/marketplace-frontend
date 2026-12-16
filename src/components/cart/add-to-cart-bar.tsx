@@ -16,12 +16,12 @@ import { useSessionStatus } from "@/hooks/use-session-status";
 import { ApiError } from "@/lib/api/api-error";
 import {
   cartTargetAttribute,
-  listingCoverAttribute,
+  productCoverAttribute,
 } from "@/lib/fly-to-cart-markers";
 import { formatPrice } from "@/lib/format";
 import { genericErrorMessage } from "@/lib/forms/apply-api-errors";
 import { useAddToCart } from "@/lib/queries/cart";
-import type { ListingDetail } from "@/lib/queries/listings";
+import type { ProductDetail } from "@/lib/queries/products";
 import { useMyProfile } from "@/lib/queries/profile";
 
 const cartErrorSchema = z.record(z.string(), z.array(z.string()));
@@ -37,7 +37,7 @@ function addToCartErrorMessage(error: unknown) {
 }
 
 function measureFlight(imageUrl: string): Flight | null {
-  const source = document.querySelector(`[${listingCoverAttribute}]`);
+  const source = document.querySelector(`[${productCoverAttribute}]`);
   const target = document.querySelector(`[${cartTargetAttribute}]`);
 
   if (!source || !target) {
@@ -51,7 +51,7 @@ function measureFlight(imageUrl: string): Flight | null {
   };
 }
 
-export function AddToCartBar({ listing }: { listing: ListingDetail }) {
+export function AddToCartBar({ product }: { product: ProductDetail }) {
   const status = useSessionStatus();
   const { data: profile } = useMyProfile();
   const addToCart = useAddToCart();
@@ -59,8 +59,8 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
   const [flight, setFlight] = useState<Flight | null>(null);
   const [wasAdded, setWasAdded] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const isOwnListing = profile?.username === listing.seller.username;
-  const isSoldOut = listing.status === "sold_out";
+  const isOwnProduct = profile?.username === product.seller.username;
+  const isSoldOut = product.status === "sold_out";
 
   useResetOnHide(() => setIsChatOpen(false));
 
@@ -68,11 +68,11 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
     setWasAdded(false);
 
     try {
-      await addToCart.mutateAsync(listing.id);
+      await addToCart.mutateAsync(product.id);
       setWasAdded(true);
 
-      if (!prefersReducedMotion && listing.cover_image) {
-        setFlight(measureFlight(listing.cover_image));
+      if (!prefersReducedMotion && product.cover_image) {
+        setFlight(measureFlight(product.cover_image));
       }
     } catch {
       return;
@@ -92,7 +92,7 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
     if (status !== "authenticated") {
       return (
         <Link
-          href={`/login?next=${encodeURIComponent(`/listings/${listing.id}`)}`}
+          href={`/login?next=${encodeURIComponent(`/products/${product.id}`)}`}
           className={buttonVariants({ size: "lg", className: "flex-1" })}
         >
           <LogIn aria-hidden="true" />
@@ -101,10 +101,10 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
       );
     }
 
-    if (isOwnListing) {
+    if (isOwnProduct) {
       return (
         <Link
-          href={`/my-listings/${listing.id}/edit`}
+          href={`/my-products/${product.id}/edit`}
           className={buttonVariants({
             variant: "glass",
             size: "lg",
@@ -112,7 +112,7 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
           })}
         >
           <Pencil aria-hidden="true" />
-          Edit your listing
+          Edit your product
         </Link>
       );
     }
@@ -156,7 +156,7 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
       <div className="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+6.25rem)] z-30 flex flex-col gap-2 rounded-sheet glass p-3 md:static md:inset-auto md:z-auto md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none md:[border:none]">
         <div className="flex items-center gap-3">
           <p className="font-heading text-xl font-extrabold tabular-nums md:hidden">
-            {formatPrice(listing.price)}
+            {formatPrice(product.price)}
           </p>
           {action()}
         </div>
@@ -178,12 +178,12 @@ export function AddToCartBar({ listing }: { listing: ListingDetail }) {
         )}
       </div>
       <div aria-hidden="true" className="h-24 md:hidden" />
-      {status === "authenticated" && !isOwnListing && (
+      {status === "authenticated" && !isOwnProduct && (
         <StartChatSheet
           open={isChatOpen}
           onOpenChange={setIsChatOpen}
-          listingId={listing.id}
-          sellerUsername={listing.seller.username}
+          productId={product.id}
+          sellerUsername={product.seller.username}
         />
       )}
       {flight && <FlyToCart flight={flight} onDone={() => setFlight(null)} />}

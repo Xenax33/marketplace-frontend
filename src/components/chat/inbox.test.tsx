@@ -27,7 +27,7 @@ describe("Inbox", () => {
           results: [
             {
               id: 4,
-              listing: {
+              product: {
                 id: 9,
                 title: "Road bike",
                 price: "350.00",
@@ -53,7 +53,7 @@ describe("Inbox", () => {
     sessionStore.setAnonymous();
   });
 
-  it("shows the other person, the listing, the last message and unread count", async () => {
+  it("shows the other person, the product, the last message and unread count", async () => {
     renderWithProviders(<Inbox />);
 
     const row = await screen.findByRole("link", { name: /@saad/ });

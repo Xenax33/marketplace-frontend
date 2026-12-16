@@ -1,36 +1,4 @@
 export interface paths {
-    "/api/addresses/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["addresses_list"];
-        put?: never;
-        post: operations["addresses_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/addresses/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["addresses_retrieve"];
-        put?: never;
-        post?: never;
-        delete: operations["addresses_destroy"];
-        options?: never;
-        head?: never;
-        patch: operations["addresses_partial_update"];
-        trace?: never;
-    };
     "/api/auth/login/": {
         parameters: {
             query?: never;
@@ -279,55 +247,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/listings/": {
+    "/api/my-products/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["listings_list"];
+        get: operations["my_products_list"];
+        put?: never;
+        post: operations["my_products_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my-products/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["my_products_retrieve"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["my_products_destroy"];
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["my_products_partial_update"];
         trace?: never;
     };
-    "/api/listings/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listings_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/my-listings/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["my_listings_list"];
-        put?: never;
-        post: operations["my_listings_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/my-listings/{listing_pk}/images/": {
+    "/api/my-products/{product_pk}/images/": {
         parameters: {
             query?: never;
             header?: never;
@@ -336,14 +288,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["my_listings_images_create"];
+        post: operations["my_products_images_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/my-listings/{listing_pk}/images/{id}/": {
+    "/api/my-products/{product_pk}/images/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -353,26 +305,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["my_listings_images_destroy"];
+        delete: operations["my_products_images_destroy"];
         options?: never;
         head?: never;
-        patch: operations["my_listings_images_partial_update"];
-        trace?: never;
-    };
-    "/api/my-listings/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["my_listings_retrieve"];
-        put?: never;
-        post?: never;
-        delete: operations["my_listings_destroy"];
-        options?: never;
-        head?: never;
-        patch: operations["my_listings_partial_update"];
+        patch: operations["my_products_images_partial_update"];
         trace?: never;
     };
     "/api/notifications/": {
@@ -487,6 +423,38 @@ export interface paths {
         patch: operations["orders_partial_update"];
         trace?: never;
     };
+    "/api/products/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["products_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/products/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["products_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sales/": {
         parameters: {
             query?: never;
@@ -567,6 +535,22 @@ export interface paths {
         patch: operations["users_me_partial_update"];
         trace?: never;
     };
+    "/api/users/me/address/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["users_me_address_retrieve"];
+        put?: never;
+        post: operations["users_me_address_create"];
+        delete: operations["users_me_address_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["users_me_address_partial_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -579,7 +563,6 @@ export interface components {
             refresh: string;
         };
         Address: {
-            readonly id: number;
             full_name: string;
             phone_number: string;
             line1: string;
@@ -588,7 +571,6 @@ export interface components {
             state?: string;
             postal_code?: string;
             country: components["schemas"]["CountryEnum"];
-            is_default?: boolean;
         };
         AddressRequest: {
             full_name: string;
@@ -599,7 +581,6 @@ export interface components {
             state?: string;
             postal_code?: string;
             country: components["schemas"]["CountryEnum"];
-            is_default?: boolean;
         };
         /** @enum {unknown} */
         BlankEnum: "";
@@ -608,8 +589,8 @@ export interface components {
             status: components["schemas"]["OrderStatusEnum"];
             /** Format: decimal */
             readonly total_amount: string;
-            readonly buyer: components["schemas"]["ListingSeller"];
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly buyer: components["schemas"]["ProductSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly items: components["schemas"]["OrderItem"][];
             /** Format: date-time */
             readonly created_at: string;
@@ -632,7 +613,7 @@ export interface components {
         };
         CartItem: {
             readonly id: number;
-            readonly listing: components["schemas"]["CartListing"];
+            readonly product: components["schemas"]["CartProduct"];
             quantity: number;
             /** Format: decimal */
             readonly subtotal: string;
@@ -641,26 +622,26 @@ export interface components {
         };
         CartItemCreate: {
             readonly id: number;
-            listing: number;
+            product: number;
             /** @default 1 */
             quantity: number;
         };
         CartItemCreateRequest: {
-            listing: number;
+            product: number;
             /** @default 1 */
             quantity: number;
         };
-        CartListing: {
+        CartProduct: {
             readonly id: number;
             readonly title: string;
             /** Format: decimal */
             readonly price: string;
-            readonly status: components["schemas"]["ListingStatusEnum"];
+            readonly status: components["schemas"]["ProductStatusEnum"];
             /** Format: uri */
-            readonly cover_image: string;
+            readonly cover_image: string | null;
             available_quantity: number;
         };
-        CartListingRequest: {
+        CartProductRequest: {
             available_quantity: number;
         };
         /**
@@ -675,7 +656,6 @@ export interface components {
             slug: string;
         };
         CheckoutRequest: {
-            address: number;
             payment_method: components["schemas"]["PaymentMethodEnum"];
             card?: components["schemas"]["CardRequest"];
             /** Format: decimal */
@@ -692,14 +672,14 @@ export interface components {
         ConditionEnum: "new" | "used";
         Conversation: {
             readonly id: number;
-            readonly listing: components["schemas"]["ListingSummary"];
-            readonly buyer: components["schemas"]["ListingSeller"];
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly product: components["schemas"]["ProductSummary"];
+            readonly buyer: components["schemas"]["ProductSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly last_message: components["schemas"]["LastMessage"];
             readonly unread_count: number;
         };
         ConversationStartRequest: {
-            listing: number;
+            product: number;
             body: string;
         };
         /**
@@ -964,96 +944,38 @@ export interface components {
             /** Format: date-time */
             created_at: string;
         };
-        ListingDetail: {
-            readonly id: number;
-            title: string;
-            /** Format: decimal */
-            price: string;
-            city: string;
-            condition: components["schemas"]["ConditionEnum"];
-            status?: components["schemas"]["ListingStatusEnum"];
-            readonly category: string;
-            readonly seller: components["schemas"]["PublicProfile"];
-            /** Format: uri */
-            readonly cover_image: string;
-            /** Format: date-time */
-            readonly created_at: string;
-            description: string;
-            quantity?: number;
-            readonly images: components["schemas"]["ListingImage"][];
-        };
-        /**
-         * @description * `active` - Active
-         *     * `hidden` - Hidden
-         * @enum {string}
-         */
-        ListingEditableStatusEnum: "active" | "hidden";
-        ListingImage: {
-            readonly id: number;
-            /** Format: uri */
-            image: string;
-            position?: number;
-        };
-        ListingImagePosition: {
-            readonly id: number;
-            /** Format: uri */
-            readonly image: string | null;
-            position?: number;
-        };
-        ListingImageRequest: {
-            /** Format: binary */
-            image: Blob;
-            position?: number;
-        };
-        ListingList: {
-            readonly id: number;
-            title: string;
-            /** Format: decimal */
-            price: string;
-            city: string;
-            condition: components["schemas"]["ConditionEnum"];
-            status?: components["schemas"]["ListingStatusEnum"];
-            readonly category: string;
-            readonly seller: components["schemas"]["ListingSeller"];
-            /** Format: uri */
-            readonly cover_image: string;
-            /** Format: date-time */
-            readonly created_at: string;
-        };
-        ListingSeller: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            /** Format: uri */
-            readonly avatar: string | null;
-        };
-        ListingSellerRequest: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-        };
-        /**
-         * @description * `active` - Active
-         *     * `hidden` - Hidden
-         *     * `sold_out` - Sold out
-         * @enum {string}
-         */
-        ListingStatusEnum: "active" | "hidden" | "sold_out";
-        ListingSummary: {
-            readonly id: number;
-            readonly title: string;
-            /** Format: decimal */
-            readonly price: string;
-            readonly status: components["schemas"]["ListingStatusEnum"];
-            /** Format: uri */
-            readonly cover_image: string;
-        };
         LoginRequest: {
-            phone_number: string;
+            /** Format: email */
+            email: string;
+        };
+        LoginVerify: {
+            readonly refresh: string;
+            readonly access: string;
+        };
+        LoginVerifyRequest: {
+            /** Format: email */
+            email: string;
+            otp: string;
         };
         MarkAllRead: {
             readonly marked_read: number;
         };
         MarkRead: {
             readonly marked_read: number;
+        };
+        Me: {
+            /** Format: email */
+            readonly email: string;
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+            phone_number?: string;
+            first_name?: string;
+            last_name?: string;
+            bio?: string;
+            /** Format: uri */
+            avatar?: string | null;
+            /** Format: date-time */
+            readonly date_joined: string;
         };
         Message: {
             readonly id: number;
@@ -1066,7 +988,7 @@ export interface components {
         MessageRequest: {
             body: string;
         };
-        MyListing: {
+        MyProduct: {
             readonly id: number;
             title: string;
             description: string;
@@ -1076,14 +998,14 @@ export interface components {
             condition: components["schemas"]["ConditionEnum"];
             city: string;
             category: string;
-            status?: components["schemas"]["ListingStatusEnum"];
-            readonly images: components["schemas"]["ListingImage"][];
+            status?: components["schemas"]["ProductStatusEnum"];
+            readonly images: components["schemas"]["ProductImage"][];
             /** Format: date-time */
             readonly created_at: string;
             /** Format: date-time */
             readonly updated_at: string;
         };
-        MyListingRequest: {
+        MyProductRequest: {
             title: string;
             description: string;
             /** Format: decimal */
@@ -1092,21 +1014,7 @@ export interface components {
             condition: components["schemas"]["ConditionEnum"];
             city: string;
             category: string;
-            status?: components["schemas"]["ListingEditableStatusEnum"];
-        };
-        MyProfile: {
-            readonly phone_number: string;
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            first_name?: string;
-            last_name?: string;
-            /** Email address */
-            email?: string;
-            bio?: string;
-            /** Format: uri */
-            avatar?: string | null;
-            /** Format: date-time */
-            readonly date_joined: string;
+            status?: components["schemas"]["ProductEditableStatusEnum"];
         };
         Notification: {
             readonly id: number;
@@ -1129,17 +1037,13 @@ export interface components {
         NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer" | "new_message" | "new_review";
         /** @enum {unknown} */
         NullEnum: null;
-        OTPVerifyRequest: {
-            phone_number: string;
-            otp: string;
-        };
         OrderDetail: {
             readonly id: number;
             readonly status: components["schemas"]["OrderStatusEnum"];
             /** Format: decimal */
             readonly total_amount: string;
-            readonly buyer: components["schemas"]["ListingSeller"];
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly buyer: components["schemas"]["ProductSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly items: components["schemas"]["OrderItem"][];
             /** Format: date-time */
             readonly created_at: string;
@@ -1150,8 +1054,8 @@ export interface components {
         };
         OrderItem: {
             readonly id: number;
-            readonly listing: number;
-            readonly listing_title: string;
+            readonly product: number;
+            readonly product_title: string;
             /** Format: decimal */
             readonly unit_price: string;
             readonly quantity: number;
@@ -1163,8 +1067,8 @@ export interface components {
             readonly status: components["schemas"]["OrderStatusEnum"];
             /** Format: decimal */
             readonly total_amount: string;
-            readonly buyer: components["schemas"]["ListingSeller"];
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly buyer: components["schemas"]["ProductSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly items: components["schemas"]["OrderItem"][];
             /** Format: date-time */
             readonly created_at: string;
@@ -1193,21 +1097,6 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
-        PaginatedAddressList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?page=4
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?page=2
-             */
-            previous?: string | null;
-            results: components["schemas"]["Address"][];
-        };
         PaginatedConversationList: {
             /** @example 123 */
             count: number;
@@ -1222,21 +1111,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Conversation"][];
-        };
-        PaginatedListingListList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?page=4
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?page=2
-             */
-            previous?: string | null;
-            results: components["schemas"]["ListingList"][];
         };
         PaginatedMessageList: {
             /** @example 123 */
@@ -1253,7 +1127,7 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Message"][];
         };
-        PaginatedMyListingList: {
+        PaginatedMyProductList: {
             /** @example 123 */
             count: number;
             /**
@@ -1266,7 +1140,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components["schemas"]["MyListing"][];
+            results: components["schemas"]["MyProduct"][];
         };
         PaginatedNotificationList: {
             /** @example 123 */
@@ -1298,6 +1172,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["OrderList"][];
         };
+        PaginatedProductListList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ProductList"][];
+        };
         PaginatedReviewList: {
             /** @example 123 */
             count: number;
@@ -1322,7 +1211,6 @@ export interface components {
             state?: string;
             postal_code?: string;
             country?: components["schemas"]["CountryEnum"];
-            is_default?: boolean;
         };
         PatchedBuyerOrderRequest: {
             status?: components["schemas"]["OrderStatusEnum"];
@@ -1330,10 +1218,17 @@ export interface components {
         PatchedCartItemRequest: {
             quantity?: number;
         };
-        PatchedListingImagePositionRequest: {
-            position?: number;
+        PatchedMeRequest: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username?: string;
+            phone_number?: string;
+            first_name?: string;
+            last_name?: string;
+            bio?: string;
+            /** Format: binary */
+            avatar?: Blob | null;
         };
-        PatchedMyListingRequest: {
+        PatchedMyProductRequest: {
             title?: string;
             description?: string;
             /** Format: decimal */
@@ -1342,21 +1237,13 @@ export interface components {
             condition?: components["schemas"]["ConditionEnum"];
             city?: string;
             category?: string;
-            status?: components["schemas"]["ListingEditableStatusEnum"];
-        };
-        PatchedMyProfileRequest: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username?: string;
-            first_name?: string;
-            last_name?: string;
-            /** Email address */
-            email?: string;
-            bio?: string;
-            /** Format: binary */
-            avatar?: Blob | null;
+            status?: components["schemas"]["ProductEditableStatusEnum"];
         };
         PatchedNotificationRequest: {
             is_read?: boolean;
+        };
+        PatchedProductImagePositionRequest: {
+            position?: number;
         };
         PatchedSellerOrderRequest: {
             status?: components["schemas"]["OrderStatusEnum"];
@@ -1385,6 +1272,88 @@ export interface components {
          * @enum {string}
          */
         PaymentStatusEnum: "pending" | "paid" | "refunded" | "cancelled";
+        ProductDetail: {
+            readonly id: number;
+            title: string;
+            /** Format: decimal */
+            price: string;
+            city: string;
+            condition: components["schemas"]["ConditionEnum"];
+            status?: components["schemas"]["ProductStatusEnum"];
+            readonly category: string;
+            readonly seller: components["schemas"]["PublicProfile"];
+            /** Format: uri */
+            readonly cover_image: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            description: string;
+            quantity?: number;
+            readonly images: components["schemas"]["ProductImage"][];
+        };
+        /**
+         * @description * `active` - Active
+         *     * `hidden` - Hidden
+         * @enum {string}
+         */
+        ProductEditableStatusEnum: "active" | "hidden";
+        ProductImage: {
+            readonly id: number;
+            /** Format: uri */
+            image: string;
+            position?: number;
+        };
+        ProductImagePosition: {
+            readonly id: number;
+            /** Format: uri */
+            readonly image: string | null;
+            position?: number;
+        };
+        ProductImageRequest: {
+            /** Format: binary */
+            image: Blob;
+            position?: number;
+        };
+        ProductList: {
+            readonly id: number;
+            title: string;
+            /** Format: decimal */
+            price: string;
+            city: string;
+            condition: components["schemas"]["ConditionEnum"];
+            status?: components["schemas"]["ProductStatusEnum"];
+            readonly category: string;
+            readonly seller: components["schemas"]["ProductSeller"];
+            /** Format: uri */
+            readonly cover_image: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        ProductSeller: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+            /** Format: uri */
+            readonly avatar: string | null;
+        };
+        ProductSellerRequest: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+        };
+        /**
+         * @description * `active` - Active
+         *     * `hidden` - Hidden
+         *     * `sold_out` - Sold out
+         * @enum {string}
+         */
+        ProductStatusEnum: "active" | "hidden" | "sold_out";
+        ProductSummary: {
+            readonly id: number;
+            readonly title: string;
+            /** Format: decimal */
+            readonly price: string;
+            readonly status: components["schemas"]["ProductStatusEnum"];
+            /** Format: uri */
+            readonly cover_image: string | null;
+        };
         PublicProfile: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -1417,7 +1386,7 @@ export interface components {
             readonly id: number;
             rating: number;
             comment: string;
-            readonly buyer: components["schemas"]["ListingSeller"];
+            readonly buyer: components["schemas"]["ProductSeller"];
             /** Format: date-time */
             readonly created_at: string;
         };
@@ -1426,7 +1395,7 @@ export interface components {
             comment: string;
         };
         SellerCart: {
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly items: components["schemas"]["CartItem"][];
             /** Format: decimal */
             readonly subtotal: string;
@@ -1436,8 +1405,8 @@ export interface components {
             status: components["schemas"]["OrderStatusEnum"];
             /** Format: decimal */
             readonly total_amount: string;
-            readonly buyer: components["schemas"]["ListingSeller"];
-            readonly seller: components["schemas"]["ListingSeller"];
+            readonly buyer: components["schemas"]["ProductSeller"];
+            readonly seller: components["schemas"]["ProductSeller"];
             readonly items: components["schemas"]["OrderItem"][];
             /** Format: date-time */
             readonly created_at: string;
@@ -1467,22 +1436,29 @@ export interface components {
             country: string;
         };
         Signup: {
-            phone_number: string;
+            /** Format: email */
+            email: string;
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             username: string;
         };
         SignupRequest: {
-            phone_number: string;
+            /** Format: email */
+            email: string;
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             username: string;
             password: string;
         };
-        TokenBlacklistRequest: {
-            refresh: string;
-        };
-        TokenPair: {
+        SignupVerify: {
             readonly refresh: string;
             readonly access: string;
+        };
+        SignupVerifyRequest: {
+            /** Format: email */
+            email: string;
+            otp: string;
+        };
+        TokenBlacklistRequest: {
+            refresh: string;
         };
         UnreadCount: {
             readonly unread_count: number;
@@ -1496,121 +1472,6 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    addresses_list: {
-        parameters: {
-            query?: {
-                /** @description A page number within the paginated result set. */
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedAddressList"];
-                };
-            };
-        };
-    };
-    addresses_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddressRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["AddressRequest"];
-                "multipart/form-data": components["schemas"]["AddressRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Address"];
-                };
-            };
-        };
-    };
-    addresses_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Address"];
-                };
-            };
-        };
-    };
-    addresses_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    addresses_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedAddressRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedAddressRequest"];
-                "multipart/form-data": components["schemas"]["PatchedAddressRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Address"];
-                };
-            };
-        };
-    };
     auth_login_create: {
         parameters: {
             query?: never;
@@ -1645,9 +1506,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OTPVerifyRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["OTPVerifyRequest"];
-                "multipart/form-data": components["schemas"]["OTPVerifyRequest"];
+                "application/json": components["schemas"]["LoginVerifyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LoginVerifyRequest"];
+                "multipart/form-data": components["schemas"]["LoginVerifyRequest"];
             };
         };
         responses: {
@@ -1656,7 +1517,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenPair"];
+                    "application/json": components["schemas"]["LoginVerify"];
                 };
             };
         };
@@ -1719,9 +1580,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OTPVerifyRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["OTPVerifyRequest"];
-                "multipart/form-data": components["schemas"]["OTPVerifyRequest"];
+                "application/json": components["schemas"]["SignupVerifyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SignupVerifyRequest"];
+                "multipart/form-data": components["schemas"]["SignupVerifyRequest"];
             };
         };
         responses: {
@@ -1730,7 +1591,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenPair"];
+                    "application/json": components["schemas"]["SignupVerify"];
                 };
             };
         };
@@ -2036,64 +1897,7 @@ export interface operations {
             };
         };
     };
-    listings_list: {
-        parameters: {
-            query?: {
-                category?: string;
-                city?: string;
-                /**
-                 * @description * `new` - New
-                 *     * `used` - Used
-                 */
-                condition?: "new" | "used";
-                max_price?: number;
-                min_price?: number;
-                /** @description Which field to use when ordering the results. */
-                ordering?: string;
-                /** @description A page number within the paginated result set. */
-                page?: number;
-                /** @description A search term. */
-                search?: string;
-                seller?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedListingListList"];
-                };
-            };
-        };
-    };
-    listings_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ListingDetail"];
-                };
-            };
-        };
-    };
-    my_listings_list: {
+    my_products_list: {
         parameters: {
             query?: {
                 /** @description A page number within the paginated result set. */
@@ -2118,12 +1922,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedMyListingList"];
+                    "application/json": components["schemas"]["PaginatedMyProductList"];
                 };
             };
         };
     };
-    my_listings_create: {
+    my_products_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -2132,9 +1936,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MyListingRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["MyListingRequest"];
-                "multipart/form-data": components["schemas"]["MyListingRequest"];
+                "application/json": components["schemas"]["MyProductRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MyProductRequest"];
+                "multipart/form-data": components["schemas"]["MyProductRequest"];
             };
         };
         responses: {
@@ -2143,25 +1947,93 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MyListing"];
+                    "application/json": components["schemas"]["MyProduct"];
                 };
             };
         };
     };
-    my_listings_images_create: {
+    my_products_retrieve: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                listing_pk: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProduct"];
+                };
+            };
+        };
+    };
+    my_products_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    my_products_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMyProductRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMyProductRequest"];
+                "multipart/form-data": components["schemas"]["PatchedMyProductRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProduct"];
+                };
+            };
+        };
+    };
+    my_products_images_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_pk: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ListingImageRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["ListingImageRequest"];
-                "multipart/form-data": components["schemas"]["ListingImageRequest"];
+                "application/json": components["schemas"]["ProductImageRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProductImageRequest"];
+                "multipart/form-data": components["schemas"]["ProductImageRequest"];
             };
         };
         responses: {
@@ -2170,18 +2042,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ListingImage"];
+                    "application/json": components["schemas"]["ProductImage"];
                 };
             };
         };
     };
-    my_listings_images_destroy: {
+    my_products_images_destroy: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 id: number;
-                listing_pk: number;
+                product_pk: number;
             };
             cookie?: never;
         };
@@ -2196,21 +2068,21 @@ export interface operations {
             };
         };
     };
-    my_listings_images_partial_update: {
+    my_products_images_partial_update: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 id: number;
-                listing_pk: number;
+                product_pk: number;
             };
             cookie?: never;
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedListingImagePositionRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedListingImagePositionRequest"];
-                "multipart/form-data": components["schemas"]["PatchedListingImagePositionRequest"];
+                "application/json": components["schemas"]["PatchedProductImagePositionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedProductImagePositionRequest"];
+                "multipart/form-data": components["schemas"]["PatchedProductImagePositionRequest"];
             };
         };
         responses: {
@@ -2219,75 +2091,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ListingImagePosition"];
-                };
-            };
-        };
-    };
-    my_listings_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyListing"];
-                };
-            };
-        };
-    };
-    my_listings_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    my_listings_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedMyListingRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedMyListingRequest"];
-                "multipart/form-data": components["schemas"]["PatchedMyListingRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyListing"];
+                    "application/json": components["schemas"]["ProductImagePosition"];
                 };
             };
         };
@@ -2295,7 +2099,11 @@ export interface operations {
     notifications_list: {
         parameters: {
             query?: {
-                is_read?: boolean;
+                /**
+                 * @description * `true` - true
+                 *     * `false` - false
+                 */
+                is_read?: "false" | "true";
                 /** @description A page number within the paginated result set. */
                 page?: number;
             };
@@ -2477,6 +2285,63 @@ export interface operations {
             };
         };
     };
+    products_list: {
+        parameters: {
+            query?: {
+                category?: string;
+                city?: string;
+                /**
+                 * @description * `new` - New
+                 *     * `used` - Used
+                 */
+                condition?: "new" | "used";
+                max_price?: number;
+                min_price?: number;
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+                seller?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProductListList"];
+                };
+            };
+        };
+    };
+    products_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+        };
+    };
     sales_list: {
         parameters: {
             query?: {
@@ -2606,7 +2471,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MyProfile"];
+                    "application/json": components["schemas"]["Me"];
                 };
             };
         };
@@ -2638,9 +2503,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedMyProfileRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedMyProfileRequest"];
-                "multipart/form-data": components["schemas"]["PatchedMyProfileRequest"];
+                "application/json": components["schemas"]["PatchedMeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMeRequest"];
+                "multipart/form-data": components["schemas"]["PatchedMeRequest"];
             };
         };
         responses: {
@@ -2649,7 +2514,94 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MyProfile"];
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+        };
+    };
+    users_me_address_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Address"];
+                };
+            };
+        };
+    };
+    users_me_address_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddressRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AddressRequest"];
+                "multipart/form-data": components["schemas"]["AddressRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Address"];
+                };
+            };
+        };
+    };
+    users_me_address_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    users_me_address_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAddressRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAddressRequest"];
+                "multipart/form-data": components["schemas"]["PatchedAddressRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Address"];
                 };
             };
         };

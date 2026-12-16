@@ -1,0 +1,61 @@
+"use client";
+
+import { PackageX } from "lucide-react";
+
+import { PageHeader } from "@/components/layout/page-header";
+import { EditProductForm } from "@/components/sell/edit-product-form";
+import { PhotoManager } from "@/components/sell/photo-manager";
+import { Button } from "@/components/ui/button";
+import { FormAlert } from "@/components/ui/form-alert";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api/api-error";
+import { useMyProduct } from "@/lib/queries/my-products";
+
+export function EditProductSkeleton() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Skeleton className="aspect-square" />
+        <Skeleton className="aspect-square" />
+      </div>
+      <Skeleton className="h-12" />
+      <Skeleton className="h-28" />
+    </div>
+  );
+}
+
+export function EditProduct({ productId }: { productId: number }) {
+  const { data: product, error, refetch } = useMyProduct(productId);
+
+  return (
+    <>
+      <PageHeader
+        title="Edit product"
+        backHref="/my-products"
+        backLabel="Back to my products"
+      />
+      {error instanceof ApiError && error.status === 404 ? (
+        <div className="flex flex-col items-start gap-3 rounded-card bg-card p-6">
+          <PackageX className="size-8 text-sprout" aria-hidden="true" />
+          <p className="text-muted-foreground">
+            This product doesn&apos;t exist or isn&apos;t yours.
+          </p>
+        </div>
+      ) : product ? (
+        <>
+          <PhotoManager product={product} />
+          <EditProductForm key={product.id} product={product} />
+        </>
+      ) : error ? (
+        <div className="flex flex-col items-start gap-3">
+          <FormAlert message="This product didn't load." />
+          <Button variant="glass" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        </div>
+      ) : (
+        <EditProductSkeleton />
+      )}
+    </>
+  );
+}

@@ -28,14 +28,14 @@ function startChatErrorMessage(error: unknown) {
 type StartChatSheetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  listingId: number;
+  productId: number;
   sellerUsername: string;
 };
 
 export function StartChatSheet({
   open,
   onOpenChange,
-  listingId,
+  productId,
   sellerUsername,
 }: StartChatSheetProps) {
   const router = useRouter();
@@ -45,7 +45,7 @@ export function StartChatSheet({
 
   async function send() {
     const conversation = await startConversation
-      .mutateAsync({ listingId, body: trimmed })
+      .mutateAsync({ productId, body: trimmed })
       .catch(() => null);
 
     if (conversation) {

@@ -16,7 +16,7 @@ export function HomeHero() {
       <div className="flex flex-wrap gap-3">
         <Link href="/search" className={buttonVariants({ size: "lg" })}>
           <Search aria-hidden="true" />
-          Browse listings
+          Browse products
         </Link>
         <Link
           href="/sell"

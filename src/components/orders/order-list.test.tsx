@@ -18,16 +18,16 @@ const summary = {
   items: [
     {
       id: 1,
-      listing: 9,
-      listing_title: "Road bike",
+      product: 9,
+      product_title: "Road bike",
       unit_price: "350.00",
       quantity: 2,
       subtotal: "700.00",
     },
     {
       id: 2,
-      listing: 10,
-      listing_title: "Bell",
+      product: 10,
+      product_title: "Bell",
       unit_price: "20.00",
       quantity: 1,
       subtotal: "20.00",

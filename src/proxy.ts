@@ -29,7 +29,7 @@ export const config = {
     "/login",
     "/signup",
     "/sell/:path*",
-    "/my-listings/:path*",
+    "/my-products/:path*",
     "/cart/:path*",
     "/checkout/:path*",
     "/orders/:path*",

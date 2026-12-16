@@ -1,6 +1,6 @@
 # Grove (marketplace frontend)
 
-The web client for an OLX-style marketplace: browse and search listings, sell, cart and
+The web client for an OLX-style marketplace: browse and search products, sell, cart and
 checkout, orders, chat and reviews. It's a mobile-first Progressive Web App built with
 Next.js (App Router), TypeScript and Tailwind CSS.
 

@@ -43,7 +43,7 @@ const runtimeCaching: RuntimeCaching[] = [
     matcher: ({ url, sameOrigin }) =>
       sameOrigin && url.pathname.startsWith("/_next/image"),
     handler: new StaleWhileRevalidate({
-      cacheName: "listing-images",
+      cacheName: "product-images",
       plugins: [
         new ExpirationPlugin({
           maxEntries: 200,

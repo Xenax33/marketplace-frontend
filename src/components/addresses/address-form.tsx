@@ -13,8 +13,8 @@ import { countryOptions, countrySchema } from "@/lib/countries";
 import { applyMutationError } from "@/lib/forms/apply-api-errors";
 import { dirtyValues } from "@/lib/forms/dirty-values";
 import { phoneNumberSchema } from "@/lib/phone";
-import type { Address } from "@/lib/queries/addresses";
-import { useCreateAddress, useUpdateAddress } from "@/lib/queries/addresses";
+import type { Address } from "@/lib/queries/address";
+import { useCreateAddress, useUpdateAddress } from "@/lib/queries/address";
 
 const addressFormSchema = z.object({
   full_name: z.string().trim().min(1, "Enter the recipient's full name."),
@@ -25,7 +25,6 @@ const addressFormSchema = z.object({
   state: z.string().trim(),
   postal_code: z.string().trim(),
   country: countrySchema,
-  is_default: z.boolean(),
 });
 
 type AddressFormInput = z.input<typeof addressFormSchema>;
@@ -44,7 +43,6 @@ const emptyAddress: AddressFormInput = {
   state: "",
   postal_code: "",
   country: "PK",
-  is_default: false,
 };
 
 function toFormValues(address: Address): AddressFormInput {
@@ -57,7 +55,6 @@ function toFormValues(address: Address): AddressFormInput {
     state: address.state ?? "",
     postal_code: address.postal_code ?? "",
     country: address.country,
-    is_default: address.is_default ?? false,
   };
 }
 
@@ -83,10 +80,7 @@ export function AddressForm({ address, onSaved }: AddressFormProps) {
   async function saveAddress(values: AddressFormOutput) {
     try {
       const saved = address
-        ? await updateAddress.mutateAsync({
-            id: address.id,
-            changes: dirtyValues(values, dirtyFields),
-          })
+        ? await updateAddress.mutateAsync(dirtyValues(values, dirtyFields))
         : await createAddress.mutateAsync(values);
       onSaved(saved);
     } catch (error) {
@@ -169,16 +163,6 @@ export function AddressForm({ address, onSaved }: AddressFormProps) {
           )}
         </div>
       </div>
-      {!address && (
-        <label className="flex min-h-11 items-center gap-3">
-          <input
-            type="checkbox"
-            className="size-5 accent-forest"
-            {...register("is_default")}
-          />
-          <span>Use as my default address</span>
-        </label>
-      )}
       <FormAlert message={errors.root?.serverError?.message} />
       <Button
         type="submit"

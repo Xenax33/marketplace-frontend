@@ -15,13 +15,8 @@ function failing() {
   return HttpResponse.json({ detail: "Server error." }, { status: 500 });
 }
 
-function noAddresses() {
-  return HttpResponse.json({
-    count: 0,
-    next: null,
-    previous: null,
-    results: [],
-  });
+function noAddress() {
+  return HttpResponse.json({ detail: "Not found." }, { status: 404 });
 }
 
 describe("checkout load errors", () => {
@@ -36,7 +31,7 @@ describe("checkout load errors", () => {
   it("lets the buyer retry when the cart doesn't load", async () => {
     server.use(
       http.get(`${backend}/api/cart/`, failing),
-      http.get(`${backend}/api/addresses/`, noAddresses),
+      http.get(`${backend}/api/users/me/address/`, noAddress),
     );
 
     renderWithProviders(<CheckoutFlow />);
@@ -47,19 +42,13 @@ describe("checkout load errors", () => {
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
   }, 10_000);
 
-  it("lets the buyer retry when the addresses don't load", async () => {
-    server.use(http.get(`${backend}/api/addresses/`, failing));
+  it("lets the buyer retry when the address doesn't load", async () => {
+    server.use(http.get(`${backend}/api/users/me/address/`, failing));
 
-    renderWithProviders(
-      <AddressStep
-        selectedId={null}
-        onSelect={() => {}}
-        onContinue={() => {}}
-      />,
-    );
+    renderWithProviders(<AddressStep onContinue={() => {}} />);
 
     expect(
-      await screen.findByText("Your addresses didn't load.", {}, retryTimeout),
+      await screen.findByText("Your address didn't load.", {}, retryTimeout),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
   }, 10_000);

@@ -29,7 +29,7 @@ function cancelDescription(role: OrderRole, order: OrderDetail) {
   const notice =
     role === "buyer"
       ? "The seller is told and the items go back on sale."
-      : "The buyer is told and the stock goes back to your listings.";
+      : "The buyer is told and the stock goes back to your products.";
   const refund =
     order.payment.method === "card" && order.payment.status === "paid"
       ? " The card payment is refunded."

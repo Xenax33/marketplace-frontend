@@ -7,40 +7,40 @@ import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { ListingDetailsFields } from "@/components/sell/listing-details-fields";
-import type {
-  ListingFormInput,
-  ListingFormOutput,
-} from "@/components/sell/listing-form-schema";
-import {
-  emptyListingForm,
-  listingFields,
-  listingFormSchema,
-} from "@/components/sell/listing-form-schema";
 import type { PickedPhoto } from "@/components/sell/photo-picker";
 import { PhotoPicker } from "@/components/sell/photo-picker";
+import { ProductDetailsFields } from "@/components/sell/product-details-fields";
+import type {
+  ProductFormInput,
+  ProductFormOutput,
+} from "@/components/sell/product-form-schema";
+import {
+  emptyProductForm,
+  productFields,
+  productFormSchema,
+} from "@/components/sell/product-form-schema";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { applyMutationError } from "@/lib/forms/apply-api-errors";
 import {
-  uploadListingImage,
-  useCreateListing,
-  useRefreshListings,
-} from "@/lib/queries/my-listings";
+  uploadProductImage,
+  useCreateProduct,
+  useRefreshProducts,
+} from "@/lib/queries/my-products";
 
 const missingPhotoMessage = "Add at least one photo.";
 
 export function SellForm() {
   const router = useRouter();
-  const createListing = useCreateListing();
-  const refreshListings = useRefreshListings();
+  const createProduct = useCreateProduct();
+  const refreshProducts = useRefreshProducts();
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
   const [photoError, setPhotoError] = useState<string>();
-  const [incompleteListingId, setIncompleteListingId] = useState<number>();
+  const [incompleteProductId, setIncompleteProductId] = useState<number>();
   const photosRef = useRef(photos);
-  const form = useForm<ListingFormInput, unknown, ListingFormOutput>({
-    resolver: zodResolver(listingFormSchema("create")),
-    defaultValues: emptyListingForm,
+  const form = useForm<ProductFormInput, unknown, ProductFormOutput>({
+    resolver: zodResolver(productFormSchema("create")),
+    defaultValues: emptyProductForm,
   });
   const {
     handleSubmit,
@@ -70,41 +70,41 @@ export function SellForm() {
     return true;
   }
 
-  async function publish(values: ListingFormOutput) {
+  async function publish(values: ProductFormOutput) {
     if (!requirePhotos()) {
       return;
     }
 
     try {
-      const listing = await createListing.mutateAsync(values);
+      const product = await createProduct.mutateAsync(values);
       const uploads = await Promise.allSettled(
         photos.map((photo, position) =>
-          uploadListingImage({
-            listingId: listing.id,
+          uploadProductImage({
+            productId: product.id,
             file: photo.file,
             position,
           }),
         ),
       );
-      await refreshListings();
+      await refreshProducts();
 
       if (uploads.some(({ status }) => status === "rejected")) {
-        setIncompleteListingId(listing.id);
+        setIncompleteProductId(product.id);
         return;
       }
 
-      router.push(`/listings/${listing.id}`);
+      router.push(`/products/${product.id}`);
     } catch (error) {
-      applyMutationError(setError, error, listingFields);
+      applyMutationError(setError, error, productFields);
     }
   }
 
-  if (incompleteListingId) {
+  if (incompleteProductId) {
     return (
       <div className="flex flex-col items-start gap-4 rounded-card bg-card p-6">
-        <FormAlert message="Your listing is live, but some photos didn't upload." />
+        <FormAlert message="Your product is live, but some photos didn't upload." />
         <Link
-          href={`/my-listings/${incompleteListingId}/edit`}
+          href={`/my-products/${incompleteProductId}/edit`}
           className="font-medium text-sprout underline-offset-4 hover:underline"
         >
           Add the missing photos
@@ -130,10 +130,10 @@ export function SellForm() {
         error={photoError}
         onError={setPhotoError}
       />
-      <ListingDetailsFields form={form} />
+      <ProductDetailsFields form={form} />
       <FormAlert message={errors.root?.serverError?.message} />
       <Button type="submit" size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Publishing…" : "Publish listing"}
+        {isSubmitting ? "Publishing…" : "Publish product"}
       </Button>
     </form>
   );

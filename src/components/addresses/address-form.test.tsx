@@ -3,15 +3,14 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AddressForm } from "@/components/addresses/address-form";
-import type { Address } from "@/lib/queries/addresses";
+import type { Address } from "@/lib/queries/address";
 import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
-const addressesUrl = "http://localhost:8000/api/addresses/";
+const addressUrl = "http://localhost:8000/api/users/me/address/";
 
 const address: Address = {
-  id: 7,
   full_name: "Saad Akbar",
   phone_number: "+923001234567",
   line1: "House 12, Street 4",
@@ -20,15 +19,14 @@ const address: Address = {
   state: "Punjab",
   postal_code: "54000",
   country: "PK",
-  is_default: true,
 };
 
 describe("AddressForm", () => {
   beforeEach(() => {
     sessionStore.setAuthenticated("access");
     server.use(
-      http.get(addressesUrl, () =>
-        HttpResponse.json({ count: 0, results: [] }),
+      http.get(addressUrl, () =>
+        HttpResponse.json({ detail: "Not found." }, { status: 404 }),
       ),
     );
   });
@@ -40,9 +38,9 @@ describe("AddressForm", () => {
   it("creates an address with a normalised phone number", async () => {
     let sentBody: unknown = null;
     server.use(
-      http.post(addressesUrl, async ({ request }) => {
+      http.post(addressUrl, async ({ request }) => {
         sentBody = await request.json();
-        return HttpResponse.json({ ...address, id: 8 }, { status: 201 });
+        return HttpResponse.json(address, { status: 201 });
       }),
     );
     const onSaved = vi.fn();
@@ -61,14 +59,13 @@ describe("AddressForm", () => {
       line1: "House 12",
       city: "Lahore",
       country: "PK",
-      is_default: false,
     });
   });
 
   it("sends only the changed fields when editing", async () => {
     let sentBody: unknown = null;
     server.use(
-      http.patch(`${addressesUrl}7/`, async ({ request }) => {
+      http.patch(addressUrl, async ({ request }) => {
         sentBody = await request.json();
         return HttpResponse.json({ ...address, city: "Karachi" });
       }),

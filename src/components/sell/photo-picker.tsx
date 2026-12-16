@@ -9,7 +9,7 @@ import { ImagePlus, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { acceptedImageTypes, validateImage } from "@/lib/images";
 
-export const maxListingPhotos = 5;
+export const maxProductPhotos = 5;
 
 export type PickedPhoto = { id: string; file: File; previewUrl: string };
 
@@ -27,7 +27,7 @@ export function PhotoPicker({
   onError,
 }: PhotoPickerProps) {
   const inputId = useId();
-  const slotsLeft = maxListingPhotos - photos.length;
+  const slotsLeft = maxProductPhotos - photos.length;
 
   function addPhotos(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
@@ -41,7 +41,7 @@ export function PhotoPicker({
     onError(
       invalidMessage ??
         (files.length > slotsLeft
-          ? `A listing can have at most ${maxListingPhotos} photos.`
+          ? `A product can have at most ${maxProductPhotos} photos.`
           : undefined),
     );
     onChange([
@@ -66,7 +66,7 @@ export function PhotoPicker({
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-medium">
-        Photos ({photos.length} of {maxListingPhotos})
+        Photos ({photos.length} of {maxProductPhotos})
       </legend>
       <p className="text-sm text-muted-foreground">
         The first photo is the cover buyers see in search.

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { lastFourDigits } from "@/lib/card";
 import { formatPrice } from "@/lib/format";
-import type { Address } from "@/lib/queries/addresses";
+import type { Address } from "@/lib/queries/address";
 import type { Cart } from "@/lib/queries/cart";
 
 type ReviewStepProps = {
@@ -50,7 +50,7 @@ export function ReviewStep({
               {group.items.map((item) => (
                 <li key={item.id} className="flex justify-between gap-3">
                   <span className="truncate">
-                    {item.quantity} × {item.listing.title}
+                    {item.quantity} × {item.product.title}
                   </span>
                   <span className="shrink-0 tabular-nums">
                     {formatPrice(item.subtotal)}

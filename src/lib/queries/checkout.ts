@@ -15,7 +15,7 @@ export function usePlaceOrder() {
       unwrap(api.POST("/api/checkout/", { body: checkout })),
     onSettled: () =>
       Promise.all(
-        ["cart", "orders", "listings", "my-listings"].map((key) =>
+        ["cart", "orders", "products", "my-products"].map((key) =>
           queryClient.invalidateQueries({ queryKey: [key] }),
         ),
       ),

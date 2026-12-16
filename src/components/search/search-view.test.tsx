@@ -33,7 +33,7 @@ describe("SearchView", () => {
           { name: "Vehicles", slug: "vehicles" },
         ]),
       ),
-      http.get(`${backend}/api/listings/`, ({ request }) => {
+      http.get(`${backend}/api/products/`, ({ request }) => {
         requestedQuery = new URL(request.url).search;
         return HttpResponse.json({ count: 0, next: null, results: [] });
       }),
@@ -44,7 +44,7 @@ describe("SearchView", () => {
     navigation.query = "search=bike&condition=used";
     renderWithProviders(<SearchView />);
 
-    await screen.findByText(/No listings match/);
+    await screen.findByText(/No products match/);
     const sent = new URLSearchParams(requestedQuery);
     expect(sent.get("search")).toBe("bike");
     expect(sent.get("condition")).toBe("used");
@@ -54,7 +54,7 @@ describe("SearchView", () => {
     const { user } = renderWithProviders(<SearchView />);
 
     await user.type(
-      screen.getByRole("searchbox", { name: "Search listings" }),
+      screen.getByRole("searchbox", { name: "Search products" }),
       "road bike{Enter}",
     );
 

@@ -7,7 +7,7 @@ describe("findActiveNavHref", () => {
     ["/", "/"],
     ["/search", "/search"],
     ["/chats/42", "/chats"],
-    ["/account/addresses", "/account"],
+    ["/account/address", "/account"],
   ])("marks %s as belonging to the %s tab", (pathname, expected) => {
     expect(findActiveNavHref(pathname)).toBe(expected);
   });

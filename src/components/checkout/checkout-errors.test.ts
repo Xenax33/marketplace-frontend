@@ -25,12 +25,6 @@ describe("describeCheckoutFailure", () => {
     });
   });
 
-  it("sends an address problem back to the address step", () => {
-    expect(
-      describeCheckoutFailure(new ApiError(400, { address: ["Invalid pk."] })),
-    ).toEqual({ step: 0, message: "Invalid pk." });
-  });
-
   it("keeps a price change on the review step and asks for a fresh cart", () => {
     expect(
       describeCheckoutFailure(

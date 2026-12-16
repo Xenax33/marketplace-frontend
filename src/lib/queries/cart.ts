@@ -31,10 +31,10 @@ export function useAddToCart() {
   const refreshCart = useRefreshCart();
 
   return useMutation({
-    mutationFn: (listingId: number) =>
+    mutationFn: (productId: number) =>
       unwrap(
         api.POST("/api/cart/items/", {
-          body: { listing: listingId, quantity: 1 },
+          body: { product: productId, quantity: 1 },
         }),
       ),
     onSuccess: refreshCart,

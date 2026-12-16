@@ -31,10 +31,10 @@ const timeFormat = new Intl.DateTimeFormat("en", {
   minute: "2-digit",
 });
 
-const listingStatusNotes = {
+const productStatusNotes = {
   active: null,
-  hidden: "The seller has hidden this listing.",
-  sold_out: "This listing is sold out.",
+  hidden: "The seller has hidden this product.",
+  sold_out: "This product is sold out.",
 } as const;
 
 export function ChatSkeleton() {
@@ -150,8 +150,8 @@ export function ChatView({ conversationId }: { conversationId: number }) {
     conversation.buyer.username === profile?.username
       ? conversation.seller
       : conversation.buyer;
-  const { listing } = conversation;
-  const listingNote = listingStatusNotes[listing.status];
+  const { product } = conversation;
+  const productNote = productStatusNotes[product.status];
 
   async function send(body: string) {
     return sendMessage
@@ -168,13 +168,13 @@ export function ChatView({ conversationId }: { conversationId: number }) {
         backLabel="Back to chats"
       />
       <Link
-        href={`/listings/${listing.id}`}
+        href={`/products/${product.id}`}
         className="flex items-center gap-3 rounded-card bg-card p-3 transition-colors hover:bg-white/5"
       >
         <div className="relative size-12 shrink-0 overflow-hidden rounded-[10px] bg-pine">
-          {listing.cover_image ? (
+          {product.cover_image ? (
             <Image
-              src={listing.cover_image}
+              src={product.cover_image}
               alt=""
               fill
               sizes="48px"
@@ -187,14 +187,14 @@ export function ChatView({ conversationId }: { conversationId: number }) {
           )}
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="truncate font-medium">{listing.title}</span>
+          <span className="truncate font-medium">{product.title}</span>
           <span className="text-sm text-muted-foreground tabular-nums">
-            {formatPrice(listing.price)}
+            {formatPrice(product.price)}
           </span>
         </div>
       </Link>
-      {listingNote && (
-        <p className="text-sm text-muted-foreground">{listingNote}</p>
+      {productNote && (
+        <p className="text-sm text-muted-foreground">{productNote}</p>
       )}
       {history.isFetchNextPageError && (
         <FormAlert message="Older messages didn't load." />

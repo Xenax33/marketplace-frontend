@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AddToCartBar } from "@/components/cart/add-to-cart-bar";
-import type { ListingDetail } from "@/lib/queries/listings";
+import type { ProductDetail } from "@/lib/queries/products";
 import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 const backend = "http://localhost:8000";
 
-const listing: ListingDetail = {
+const product: ProductDetail = {
   id: 9,
   title: "Road bike",
   price: "350.00",
@@ -61,34 +61,34 @@ describe("AddToCartBar", () => {
   });
 
   it("asks logged-out visitors to log in and come back", () => {
-    renderWithProviders(<AddToCartBar listing={listing} />);
+    renderWithProviders(<AddToCartBar product={product} />);
 
     expect(screen.getByRole("link", { name: "Log in to buy" })).toHaveAttribute(
       "href",
-      "/login?next=%2Flistings%2F9",
+      "/login?next=%2Fproducts%2F9",
     );
   });
 
-  it("adds the listing and confirms it", async () => {
+  it("adds the product and confirms it", async () => {
     signedInAs("saad");
     let addedBody: unknown = null;
     server.use(
       http.post(`${backend}/api/cart/items/`, async ({ request }) => {
         addedBody = await request.json();
         return HttpResponse.json(
-          { id: 1, listing: 9, quantity: 1 },
+          { id: 1, product: 9, quantity: 1 },
           { status: 201 },
         );
       }),
     );
-    const { user } = renderWithProviders(<AddToCartBar listing={listing} />);
+    const { user } = renderWithProviders(<AddToCartBar product={product} />);
 
     await user.click(screen.getByRole("button", { name: "Add to cart" }));
 
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Added to your cart.",
     );
-    expect(addedBody).toEqual({ listing: 9, quantity: 1 });
+    expect(addedBody).toEqual({ product: 9, quantity: 1 });
   });
 
   it("shows the API's reason when the item can't be added", async () => {
@@ -101,7 +101,7 @@ describe("AddToCartBar", () => {
         ),
       ),
     );
-    const { user } = renderWithProviders(<AddToCartBar listing={listing} />);
+    const { user } = renderWithProviders(<AddToCartBar product={product} />);
 
     await user.click(screen.getByRole("button", { name: "Add to cart" }));
 
@@ -110,19 +110,19 @@ describe("AddToCartBar", () => {
     );
   });
 
-  it("offers editing instead of buying on your own listing", async () => {
+  it("offers editing instead of buying on your own product", async () => {
     signedInAs("ali");
-    renderWithProviders(<AddToCartBar listing={listing} />);
+    renderWithProviders(<AddToCartBar product={product} />);
 
     expect(
-      await screen.findByRole("link", { name: "Edit your listing" }),
-    ).toHaveAttribute("href", "/my-listings/9/edit");
+      await screen.findByRole("link", { name: "Edit your product" }),
+    ).toHaveAttribute("href", "/my-products/9/edit");
   });
 
-  it("can't add a sold-out listing", async () => {
+  it("can't add a sold-out product", async () => {
     signedInAs("saad");
     renderWithProviders(
-      <AddToCartBar listing={{ ...listing, status: "sold_out" }} />,
+      <AddToCartBar product={{ ...product, status: "sold_out" }} />,
     );
 
     await waitFor(() =>

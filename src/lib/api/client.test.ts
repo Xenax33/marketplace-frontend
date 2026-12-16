@@ -10,11 +10,11 @@ const profileUrl = "http://localhost:8000/api/users/me/";
 const refreshUrl = `${window.location.origin}/api/session/refresh`;
 
 const profile = {
+  email: "saad@example.com",
   phone_number: "+923001234567",
   username: "saad",
   first_name: "",
   last_name: "",
-  email: "",
   bio: "",
   avatar: null,
   date_joined: "2026-12-01T10:00:00Z",

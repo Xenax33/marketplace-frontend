@@ -7,18 +7,18 @@ import { useId, useState } from "react";
 import { ArrowLeft, ArrowRight, ImagePlus, Star, Trash2 } from "lucide-react";
 import { z } from "zod";
 
-import { maxListingPhotos } from "@/components/sell/photo-picker";
+import { maxProductPhotos } from "@/components/sell/photo-picker";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { ApiError } from "@/lib/api/api-error";
 import { genericErrorMessage } from "@/lib/forms/apply-api-errors";
 import { acceptedImageTypes, validateImage } from "@/lib/images";
-import type { ListingImage, MyListing } from "@/lib/queries/my-listings";
+import type { MyProduct, ProductImage } from "@/lib/queries/my-products";
 import {
-  useDeleteListingImage,
-  useReorderListingImages,
-  useUploadListingImage,
-} from "@/lib/queries/my-listings";
+  useDeleteProductImage,
+  useReorderProductImages,
+  useUploadProductImage,
+} from "@/lib/queries/my-products";
 
 const imageErrorSchema = z.object({ image: z.array(z.string()) });
 
@@ -30,7 +30,7 @@ function imageErrorMessage(error: unknown) {
   return parsed.success ? parsed.data.image.join(" ") : genericErrorMessage;
 }
 
-function moved(images: ListingImage[], from: number, to: number) {
+function moved(images: ProductImage[], from: number, to: number) {
   const reordered = [...images];
   const [image] = reordered.splice(from, 1);
 
@@ -41,13 +41,13 @@ function moved(images: ListingImage[], from: number, to: number) {
   return reordered;
 }
 
-export function PhotoManager({ listing }: { listing: MyListing }) {
+export function PhotoManager({ product }: { product: MyProduct }) {
   const inputId = useId();
-  const uploadImage = useUploadListingImage();
-  const deleteImage = useDeleteListingImage();
-  const reorderImages = useReorderListingImages();
+  const uploadImage = useUploadProductImage();
+  const deleteImage = useDeleteProductImage();
+  const reorderImages = useReorderProductImages();
   const [errorMessage, setErrorMessage] = useState<string>();
-  const images = listing.images.toSorted(
+  const images = product.images.toSorted(
     (first, second) => (first.position ?? 0) - (second.position ?? 0),
   );
   const isBusy =
@@ -78,13 +78,13 @@ export function PhotoManager({ listing }: { listing: MyListing }) {
       return;
     }
 
-    void run(() => uploadImage.mutateAsync({ listingId: listing.id, file }));
+    void run(() => uploadImage.mutateAsync({ productId: product.id, file }));
   }
 
   function move(from: number, to: number) {
     void run(() =>
       reorderImages.mutateAsync({
-        listingId: listing.id,
+        productId: product.id,
         orderedImages: moved(images, from, to),
       }),
     );
@@ -96,7 +96,7 @@ export function PhotoManager({ listing }: { listing: MyListing }) {
       aria-labelledby={`${inputId}-heading`}
     >
       <h2 id={`${inputId}-heading`} className="text-xl font-bold">
-        Photos ({images.length} of {maxListingPhotos})
+        Photos ({images.length} of {maxProductPhotos})
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {images.map((image, index) => (
@@ -135,7 +135,7 @@ export function PhotoManager({ listing }: { listing: MyListing }) {
                 onClick={() =>
                   void run(() =>
                     deleteImage.mutateAsync({
-                      listingId: listing.id,
+                      productId: product.id,
                       imageId: image.id,
                     }),
                   )
@@ -155,7 +155,7 @@ export function PhotoManager({ listing }: { listing: MyListing }) {
             </div>
           </li>
         ))}
-        {images.length < maxListingPhotos && (
+        {images.length < maxProductPhotos && (
           <li>
             <input
               id={inputId}
@@ -177,7 +177,7 @@ export function PhotoManager({ listing }: { listing: MyListing }) {
       </ul>
       {images.length === 1 && (
         <p className="text-sm text-muted-foreground">
-          A listing needs at least one photo, so the last one can&apos;t be
+          A product needs at least one photo, so the last one can&apos;t be
           deleted.
         </p>
       )}

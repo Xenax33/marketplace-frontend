@@ -19,13 +19,13 @@ const roleCopy = {
     title: "My orders",
     basePath: "/orders",
     empty: "You haven't ordered anything yet.",
-    emptyAction: { href: "/search", label: "Browse listings" },
+    emptyAction: { href: "/search", label: "Browse products" },
     icon: Package,
   },
   seller: {
     title: "Sales",
     basePath: "/sales",
-    empty: "No sales yet. Orders for your listings appear here.",
+    empty: "No sales yet. Orders for your products appear here.",
     emptyAction: { href: "/sell", label: "Sell an item" },
     icon: ReceiptText,
   },
@@ -40,8 +40,8 @@ function itemSummary(order: OrderSummary) {
 
   const firstItem =
     first.quantity > 1
-      ? `${first.listing_title} × ${first.quantity}`
-      : first.listing_title;
+      ? `${first.product_title} × ${first.quantity}`
+      : first.product_title;
 
   return rest.length > 0 ? `${firstItem} and ${rest.length} more` : firstItem;
 }

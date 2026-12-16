@@ -8,7 +8,7 @@ import { unwrap } from "@/lib/api/api-error";
 import { api } from "@/lib/api/client";
 import { publicApi } from "@/lib/api/public-client";
 import type { components } from "@/lib/api/schema";
-import { nextPageNumber } from "@/lib/queries/listings";
+import { nextPageNumber } from "@/lib/queries/products";
 
 export type Review = components["schemas"]["Review"];
 export type NewReview = components["schemas"]["ReviewRequest"];

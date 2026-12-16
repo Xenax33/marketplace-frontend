@@ -13,14 +13,14 @@ import { FormAlert } from "@/components/ui/form-alert";
 import { TextField } from "@/components/ui/text-field";
 import { publicApi } from "@/lib/api/public-client";
 import { toRequestResult } from "@/lib/api/request-result";
+import { emailSchema } from "@/lib/email";
 import { applyApiErrors } from "@/lib/forms/apply-api-errors";
-import { phoneNumberSchema } from "@/lib/phone";
 import { verifyOtp } from "@/lib/session/session-client";
 
 const signupFormSchema = z.object({
+  email: emailSchema,
   username: z.string().trim().min(1, "Choose a username."),
   password: z.string().min(1, "Choose a password."),
-  phone_number: phoneNumberSchema,
 });
 
 type SignupFormInput = z.input<typeof signupFormSchema>;
@@ -51,9 +51,9 @@ export function SignupFlow() {
       setDetails(submitted);
     } else {
       applyApiErrors(setError, result.errorBody, [
+        "email",
         "username",
         "password",
-        "phone_number",
       ]);
     }
   }
@@ -61,14 +61,12 @@ export function SignupFlow() {
   if (details) {
     return (
       <OtpStep
-        phoneNumber={details.phone_number}
+        email={details.email}
         submitLabel="Verify and create account"
-        onVerify={(otp) =>
-          verifyOtp("signup", { phone_number: details.phone_number, otp })
-        }
+        onVerify={(otp) => verifyOtp("signup", { email: details.email, otp })}
         onVerified={() => router.replace("/")}
         onResend={() => sendSignupCode(details)}
-        onChangeNumber={() => setDetails(null)}
+        onChangeEmail={() => setDetails(null)}
       />
     );
   }
@@ -79,6 +77,15 @@ export function SignupFlow() {
       onSubmit={(event) => void handleSubmit(requestCode)(event)}
       className="flex flex-col gap-4"
     >
+      <TextField
+        label="Email"
+        type="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        placeholder="you@example.com"
+        error={errors.email?.message}
+        {...register("email")}
+      />
       <TextField
         label="Username"
         autoComplete="username"
@@ -92,14 +99,6 @@ export function SignupFlow() {
         autoComplete="new-password"
         error={errors.password?.message}
         {...register("password")}
-      />
-      <TextField
-        label="Phone number"
-        type="tel"
-        autoComplete="tel"
-        placeholder="0300 1234567"
-        error={errors.phone_number?.message}
-        {...register("phone_number")}
       />
       <FormAlert message={errors.root?.serverError?.message} />
       <Button type="submit" size="lg" disabled={isSubmitting}>

@@ -47,18 +47,18 @@ describe("SellForm", () => {
     const { user } = renderWithProviders(<SellForm />);
 
     await fillDetails(user);
-    await user.click(screen.getByRole("button", { name: "Publish listing" }));
+    await user.click(screen.getByRole("button", { name: "Publish product" }));
 
     expect(
       await screen.findByText("Add at least one photo."),
     ).toBeInTheDocument();
   });
 
-  it("creates the listing, uploads photos in order, then opens it", async () => {
+  it("creates the product, uploads photos in order, then opens it", async () => {
     let createdBody: unknown = null;
     const uploadedPositions: string[] = [];
     server.use(
-      http.post(`${backend}/api/my-listings/`, async ({ request }) => {
+      http.post(`${backend}/api/my-products/`, async ({ request }) => {
         createdBody = await request.json();
         return HttpResponse.json(
           {
@@ -79,7 +79,7 @@ describe("SellForm", () => {
         );
       }),
       http.post(
-        `${backend}/api/my-listings/31/images/`,
+        `${backend}/api/my-products/31/images/`,
         async ({ request }) => {
           const body = await request.text();
           const position = /name="position"\r\n\r\n(\d+)/.exec(body)?.[1];
@@ -87,7 +87,7 @@ describe("SellForm", () => {
           return HttpResponse.json(
             {
               id: 1,
-              image: "https://res.cloudinary.com/demo/1.png",
+              image: "http://localhost:8000/media/products/1.png",
               position: 0,
             },
             { status: 201 },
@@ -102,10 +102,10 @@ describe("SellForm", () => {
       new File(["b"], "side.png", { type: "image/png" }),
     ]);
     await fillDetails(user);
-    await user.click(screen.getByRole("button", { name: "Publish listing" }));
+    await user.click(screen.getByRole("button", { name: "Publish product" }));
 
     await waitFor(() =>
-      expect(router.push).toHaveBeenCalledWith("/listings/31"),
+      expect(router.push).toHaveBeenCalledWith("/products/31"),
     );
     expect(createdBody).toEqual({
       title: "Road bike",

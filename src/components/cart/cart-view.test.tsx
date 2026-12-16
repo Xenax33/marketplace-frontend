@@ -16,7 +16,7 @@ function cartItem(overrides: Partial<CartItem> & { id: number }): CartItem {
     subtotal: "100.00",
     is_available: true,
     unavailable_reason: null,
-    listing: {
+    product: {
       id: overrides.id + 100,
       title: `Item ${overrides.id}`,
       price: "100.00",
@@ -43,7 +43,7 @@ const cart: Cart = {
           quantity: 4,
           is_available: false,
           unavailable_reason: "not_enough_stock",
-          listing: {
+          product: {
             id: 102,
             title: "Desk lamp",
             price: "20.00",
@@ -153,7 +153,7 @@ describe("CartView", () => {
 
     expect(await screen.findByText("Your cart is empty")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Browse listings" }),
+      screen.getByRole("link", { name: "Browse products" }),
     ).toBeInTheDocument();
   });
 });

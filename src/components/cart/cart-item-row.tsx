@@ -16,7 +16,7 @@ function unavailableMessage(item: CartItem) {
     case "sold_out":
       return "Sold out";
     case "not_enough_stock":
-      return `Only ${item.listing.available_quantity} left`;
+      return `Only ${item.product.available_quantity} left`;
     case "unavailable":
       return "No longer available";
     default:
@@ -37,11 +37,11 @@ export function CartItemRow({
   onQuantityChange,
   onRemove,
 }: CartItemRowProps) {
-  const { listing } = item;
+  const { product } = item;
   const problem = unavailableMessage(item);
   const canFixQuantity =
     item.unavailable_reason === "not_enough_stock" &&
-    listing.available_quantity > 0;
+    product.available_quantity > 0;
 
   return (
     <article className="flex gap-3 py-3">
@@ -51,9 +51,9 @@ export function CartItemRow({
           !item.is_available && "opacity-50 grayscale",
         )}
       >
-        {listing.cover_image ? (
+        {product.cover_image ? (
           <Image
-            src={listing.cover_image}
+            src={product.cover_image}
             alt=""
             fill
             sizes="80px"
@@ -73,14 +73,14 @@ export function CartItemRow({
           )}
         >
           <Link
-            href={`/listings/${listing.id}`}
+            href={`/products/${product.id}`}
             className="underline-offset-4 hover:underline"
           >
-            {listing.title}
+            {product.title}
           </Link>
         </h3>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {formatPrice(listing.price)} each
+          {formatPrice(product.price)} each
         </p>
         {problem && (
           <p className="inline-flex items-center gap-1 text-sm text-ember">
@@ -92,8 +92,8 @@ export function CartItemRow({
           {item.is_available ? (
             <QuantityStepper
               quantity={item.quantity}
-              max={listing.available_quantity}
-              label={listing.title}
+              max={product.available_quantity}
+              label={product.title}
               disabled={isBusy}
               onChange={onQuantityChange}
             />
@@ -101,9 +101,9 @@ export function CartItemRow({
             <Button
               variant="glass"
               disabled={isBusy}
-              onClick={() => onQuantityChange(listing.available_quantity)}
+              onClick={() => onQuantityChange(product.available_quantity)}
             >
-              Change to {listing.available_quantity}
+              Change to {product.available_quantity}
             </Button>
           ) : (
             <span />
@@ -117,7 +117,7 @@ export function CartItemRow({
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Remove ${listing.title}`}
+              aria-label={`Remove ${product.title}`}
               className="text-destructive"
               disabled={isBusy}
               onClick={onRemove}

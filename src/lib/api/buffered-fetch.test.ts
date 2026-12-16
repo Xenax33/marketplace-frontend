@@ -16,7 +16,7 @@ describe("bufferedFetch", () => {
       new Request("http://localhost:8000/api/auth/login/verify/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone_number: "+923001234567", otp: "123456" }),
+        body: JSON.stringify({ email: "saad@example.com", otp: "123456" }),
       }),
     );
 
@@ -24,7 +24,7 @@ describe("bufferedFetch", () => {
     expect(url).toBe("http://localhost:8000/api/auth/login/verify/");
     expect(init?.body).toBeInstanceOf(ArrayBuffer);
     expect(new TextDecoder().decode(init?.body as ArrayBuffer)).toBe(
-      '{"phone_number":"+923001234567","otp":"123456"}',
+      '{"email":"saad@example.com","otp":"123456"}',
     );
     expect(new Headers(init?.headers).get("Content-Type")).toBe(
       "application/json",

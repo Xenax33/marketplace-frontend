@@ -38,9 +38,9 @@ function ConversationRow({
       className="flex items-center gap-3 rounded-card bg-card p-3 transition-colors hover:bg-white/5"
     >
       <div className="relative size-14 shrink-0 overflow-hidden rounded-[12px] bg-pine">
-        {conversation.listing.cover_image ? (
+        {conversation.product.cover_image ? (
           <Image
-            src={conversation.listing.cover_image}
+            src={conversation.product.cover_image}
             alt=""
             fill
             sizes="56px"
@@ -66,7 +66,7 @@ function ConversationRow({
           </time>
         </p>
         <p className="truncate text-xs text-muted-foreground">
-          {conversation.listing.title}
+          {conversation.product.title}
         </p>
         <p
           className={cn(
@@ -121,10 +121,10 @@ export function Inbox() {
         <div className="flex flex-col items-start gap-3 rounded-card bg-card p-6">
           <MessagesSquare className="size-8 text-sprout" aria-hidden="true" />
           <p className="text-muted-foreground">
-            No chats yet. Message a seller from any listing to ask a question.
+            No chats yet. Message a seller from any product to ask a question.
           </p>
           <Link href="/search" className={buttonVariants()}>
-            Browse listings
+            Browse products
           </Link>
         </div>
       )}
