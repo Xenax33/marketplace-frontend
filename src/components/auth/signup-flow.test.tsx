@@ -142,4 +142,14 @@ describe("SignupFlow", () => {
 
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
   });
+
+  it("explains the username rules before the user submits", () => {
+    renderSignupFlow();
+
+    const username = screen.getByLabelText("Username");
+    expect(username).toHaveAccessibleDescription(
+      "Letters, numbers and @ . + - _ only, no spaces. People see it as @username.",
+    );
+    expect(username).toHaveAttribute("maxlength", "150");
+  });
 });

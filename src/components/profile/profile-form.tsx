@@ -16,6 +16,7 @@ import { dirtyValues } from "@/lib/forms/dirty-values";
 import { optionalPhoneNumberSchema } from "@/lib/phone";
 import type { Me } from "@/lib/queries/profile";
 import { useUpdateProfile } from "@/lib/queries/profile";
+import { usernameHint, usernameMaxLength } from "@/lib/username";
 
 const profileFormSchema = z.object({
   username: z.string().trim().min(1, "Choose a username."),
@@ -80,6 +81,8 @@ export function ProfileForm({ profile }: { profile: Me }) {
         label="Username"
         autoComplete="username"
         autoCapitalize="none"
+        hint={usernameHint}
+        maxLength={usernameMaxLength}
         error={errors.username?.message}
         {...register("username")}
       />

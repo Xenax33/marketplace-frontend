@@ -16,6 +16,7 @@ import { toRequestResult } from "@/lib/api/request-result";
 import { emailSchema } from "@/lib/email";
 import { applyApiErrors } from "@/lib/forms/apply-api-errors";
 import { verifyOtp } from "@/lib/session/session-client";
+import { usernameHint, usernameMaxLength } from "@/lib/username";
 
 const signupFormSchema = z.object({
   email: emailSchema,
@@ -90,6 +91,8 @@ export function SignupFlow() {
         label="Username"
         autoComplete="username"
         autoCapitalize="none"
+        hint={usernameHint}
+        maxLength={usernameMaxLength}
         error={errors.username?.message}
         {...register("username")}
       />
