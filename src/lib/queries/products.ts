@@ -1,12 +1,11 @@
 import {
   infiniteQueryOptions,
-  keepPreviousData,
   queryOptions,
-  useInfiniteQuery,
   useQuery,
 } from "@tanstack/react-query";
 
 import { unwrap } from "@/lib/api/api-error";
+import { api } from "@/lib/api/client";
 import { publicApi } from "@/lib/api/public-client";
 import type { components, operations } from "@/lib/api/schema";
 
@@ -18,18 +17,27 @@ export type ProductFilters = Omit<
   "page"
 >;
 
+export type Viewer = "anonymous" | "member";
+
+function clientFor(viewer: Viewer) {
+  return viewer === "member" ? api : publicApi;
+}
+
 export function nextPageNumber(nextUrl: string | null | undefined) {
   const page = nextUrl ? new URL(nextUrl).searchParams.get("page") : null;
 
   return page ? Number(page) : undefined;
 }
 
-export function productsFeedQueryOptions(filters: ProductFilters = {}) {
+export function productsFeedQueryOptions(
+  filters: ProductFilters = {},
+  viewer: Viewer = "anonymous",
+) {
   return infiniteQueryOptions({
-    queryKey: ["products", "feed", filters],
+    queryKey: ["products", "feed", viewer, filters],
     queryFn: ({ pageParam }) =>
       unwrap(
-        publicApi.GET("/api/products/", {
+        clientFor(viewer).GET("/api/products/", {
           params: { query: { ...filters, page: pageParam } },
         }),
       ),
@@ -38,12 +46,14 @@ export function productsFeedQueryOptions(filters: ProductFilters = {}) {
   });
 }
 
-export function productQueryOptions(id: number) {
+export function productQueryOptions(id: number, viewer: Viewer = "anonymous") {
   return queryOptions({
-    queryKey: ["products", "detail", id],
+    queryKey: ["products", "detail", viewer, id],
     queryFn: () =>
       unwrap(
-        publicApi.GET("/api/products/{id}/", { params: { path: { id } } }),
+        clientFor(viewer).GET("/api/products/{id}/", {
+          params: { path: { id } },
+        }),
       ),
   });
 }
@@ -53,17 +63,6 @@ export const categoriesQueryOptions = queryOptions({
   queryFn: () => unwrap(publicApi.GET("/api/products/categories/")),
   staleTime: Infinity,
 });
-
-export function useProductsFeed(filters: ProductFilters = {}) {
-  return useInfiniteQuery({
-    ...productsFeedQueryOptions(filters),
-    placeholderData: keepPreviousData,
-  });
-}
-
-export function useProduct(id: number) {
-  return useQuery(productQueryOptions(id));
-}
 
 export function useCategoryName(slug: string) {
   const { data: categories } = useQuery(categoriesQueryOptions);

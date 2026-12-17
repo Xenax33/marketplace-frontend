@@ -57,6 +57,7 @@ const product: ProductSummary = {
   category: "electronics",
   seller: { username: "saad", avatar: null },
   cover_image: "",
+  is_wishlisted: false,
   created_at: "2026-12-10T12:00:00Z",
 };
 

@@ -20,10 +20,12 @@ import { UserAvatar } from "@/components/profile/user-avatar";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { ApiError } from "@/lib/api/api-error";
 import { displayName } from "@/lib/display-name";
 import { conditionLabels, formatPrice, formatRelativeTime } from "@/lib/format";
-import { useCategoryName, useProduct } from "@/lib/queries/products";
+import { useCategoryName } from "@/lib/queries/products";
+import { useProduct } from "@/lib/queries/use-products";
 
 const memberSinceFormat = new Intl.DateTimeFormat("en", {
   month: "long",
@@ -59,7 +61,12 @@ export function ProductDetailSkeleton() {
 }
 
 export function ProductDetailView({ productId }: { productId: number }) {
-  const { data: product, error, refetch } = useProduct(productId);
+  const {
+    data: product,
+    error,
+    refetch,
+    showsWishlistState,
+  } = useProduct(productId);
   const categoryName = useCategoryName(product?.category ?? "");
 
   if (!product && error instanceof ApiError && error.status === 404) {
@@ -89,9 +96,17 @@ export function ProductDetailView({ productId }: { productId: number }) {
       <ProductGallery images={product.images} title={product.title} />
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-bold tracking-tight text-balance">
-            {product.title}
-          </h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-3xl font-bold tracking-tight text-balance">
+              {product.title}
+            </h1>
+            <WishlistButton
+              product={product}
+              isWishlisted={product.is_wishlisted}
+              showsWishlistState={showsWishlistState}
+              className="shrink-0"
+            />
+          </div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="font-heading text-3xl font-extrabold tabular-nums">
               {formatPrice(product.price)}

@@ -551,6 +551,38 @@ export interface paths {
         patch: operations["users_me_address_partial_update"];
         trace?: never;
     };
+    "/api/wishlist/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["wishlist_list"];
+        put?: never;
+        post: operations["wishlist_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wishlist/{product_pk}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["wishlist_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1022,6 +1054,7 @@ export interface components {
             readonly message: string;
             readonly order: number | null;
             readonly conversation: number | null;
+            readonly product: number | null;
             is_read: boolean;
             /** Format: date-time */
             readonly created_at: string;
@@ -1032,9 +1065,11 @@ export interface components {
          *     * `order_cancelled_by_buyer` - Order cancelled by buyer
          *     * `new_message` - New message
          *     * `new_review` - New review
+         *     * `wishlist_back_in_stock` - Wishlist item back in stock
+         *     * `wishlist_price_drop` - Wishlist price drop
          * @enum {string}
          */
-        NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer" | "new_message" | "new_review";
+        NotificationTypeEnum: "new_order" | "order_status_changed" | "order_cancelled_by_buyer" | "new_message" | "new_review" | "wishlist_back_in_stock" | "wishlist_price_drop";
         /** @enum {unknown} */
         NullEnum: null;
         OrderDetail: {
@@ -1202,6 +1237,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Review"][];
         };
+        PaginatedWishlistItemList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["WishlistItem"][];
+        };
         PatchedAddressRequest: {
             full_name?: string;
             phone_number?: string;
@@ -1284,6 +1334,7 @@ export interface components {
             readonly seller: components["schemas"]["PublicProfile"];
             /** Format: uri */
             readonly cover_image: string | null;
+            readonly is_wishlisted: boolean;
             /** Format: date-time */
             readonly created_at: string;
             description: string;
@@ -1325,6 +1376,7 @@ export interface components {
             readonly seller: components["schemas"]["ProductSeller"];
             /** Format: uri */
             readonly cover_image: string | null;
+            readonly is_wishlisted: boolean;
             /** Format: date-time */
             readonly created_at: string;
         };
@@ -1463,6 +1515,32 @@ export interface components {
         UnreadCount: {
             readonly unread_count: number;
         };
+        WishlistItem: {
+            readonly product: components["schemas"]["WishlistProduct"];
+            readonly is_available: boolean;
+            readonly unavailable_reason: (components["schemas"]["WishlistUnavailableReasonEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        WishlistItemCreateRequest: {
+            product: number;
+        };
+        WishlistProduct: {
+            readonly id: number;
+            readonly title: string;
+            /** Format: decimal */
+            readonly price: string;
+            readonly status: components["schemas"]["ProductStatusEnum"];
+            /** Format: uri */
+            readonly cover_image: string | null;
+            readonly seller: components["schemas"]["ProductSeller"];
+        };
+        /**
+         * @description * `unavailable` - Unavailable
+         *     * `sold_out` - Sold out
+         * @enum {string}
+         */
+        WishlistUnavailableReasonEnum: "unavailable" | "sold_out";
     };
     responses: never;
     parameters: never;
@@ -2603,6 +2681,73 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Address"];
                 };
+            };
+        };
+    };
+    wishlist_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedWishlistItemList"];
+                };
+            };
+        };
+    };
+    wishlist_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WishlistItemCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["WishlistItemCreateRequest"];
+                "multipart/form-data": components["schemas"]["WishlistItemCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WishlistItem"];
+                };
+            };
+        };
+    };
+    wishlist_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_pk: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

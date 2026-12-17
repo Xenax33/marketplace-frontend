@@ -37,5 +37,6 @@ export const config = {
     "/notifications/:path*",
     "/chats/:path*",
     "/account/:path*",
+    "/wishlist/:path*",
   ],
 };

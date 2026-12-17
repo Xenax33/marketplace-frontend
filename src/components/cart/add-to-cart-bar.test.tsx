@@ -29,6 +29,7 @@ const product: ProductDetail = {
     date_joined: "2026-01-15T10:00:00Z",
   },
   cover_image: "",
+  is_wishlisted: false,
   created_at: "2026-12-10T12:00:00Z",
   description: "Aluminium frame.",
   quantity: 2,
