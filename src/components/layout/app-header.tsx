@@ -5,6 +5,7 @@ import { GroveLogo } from "@/components/brand/grove-logo";
 import { CartLink } from "@/components/cart/cart-link";
 import { DesktopNav, DesktopNavView } from "@/components/layout/desktop-nav";
 import { NotificationsLink } from "@/components/notifications/notifications-link";
+import { WishlistLink } from "@/components/wishlist/wishlist-link";
 
 export function AppHeader() {
   return (
@@ -20,6 +21,7 @@ export function AppHeader() {
           <DesktopNav />
         </Suspense>
         <div className="flex items-center gap-1">
+          <WishlistLink />
           <NotificationsLink />
           <CartLink />
         </div>

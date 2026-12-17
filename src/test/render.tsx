@@ -7,9 +7,10 @@ import { userEvent } from "@testing-library/user-event";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { createQueryClient } from "@/lib/queries/query-client";
 
-export function renderWithProviders(ui: ReactElement) {
-  const queryClient = createQueryClient();
-
+export function renderWithProviders(
+  ui: ReactElement,
+  queryClient = createQueryClient(),
+) {
   render(
     <QueryClientProvider client={queryClient}>
       <MotionProvider>{ui}</MotionProvider>

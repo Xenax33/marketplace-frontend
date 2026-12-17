@@ -17,6 +17,7 @@ const notification: Notification = {
   message: "New order 41 from @saad.",
   order: 41,
   conversation: null,
+  product: null,
   is_read: false,
   created_at: "2026-12-11T10:00:00Z",
 };

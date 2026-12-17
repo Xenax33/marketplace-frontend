@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ProductFilters } from "@/lib/queries/products";
-import { useProductsFeed } from "@/lib/queries/products";
+import { useProductsFeed } from "@/lib/queries/use-products";
 
 const gridClassName = "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4";
 
@@ -43,6 +43,7 @@ export function ProductFeed({
     isFetchingNextPage,
     isFetchNextPageError,
     isPlaceholderData,
+    showsWishlistState,
   } = useProductsFeed(filters);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -109,7 +110,10 @@ export function ProductFeed({
       <ul className={gridClassName}>
         {products.map((product) => (
           <li key={product.id}>
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              showsWishlistState={showsWishlistState}
+            />
           </li>
         ))}
       </ul>

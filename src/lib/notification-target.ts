@@ -1,5 +1,13 @@
 import type { LucideIcon } from "lucide-react";
-import { CircleX, MessageCircle, ShoppingBag, Star, Truck } from "lucide-react";
+import {
+  CircleX,
+  MessageCircle,
+  PackageCheck,
+  ShoppingBag,
+  Star,
+  TrendingDown,
+  Truck,
+} from "lucide-react";
 
 import type {
   Notification,
@@ -12,12 +20,15 @@ export const notificationIcons: Record<NotificationType, LucideIcon> = {
   order_cancelled_by_buyer: CircleX,
   new_message: MessageCircle,
   new_review: Star,
+  wishlist_back_in_stock: PackageCheck,
+  wishlist_price_drop: TrendingDown,
 };
 
 export function notificationHref({
   notification_type,
   order,
   conversation,
+  product,
 }: Notification) {
   switch (notification_type) {
     case "new_order":
@@ -28,5 +39,8 @@ export function notificationHref({
       return order ? `/orders/${order}` : null;
     case "new_message":
       return conversation ? `/chats/${conversation}` : null;
+    case "wishlist_back_in_stock":
+    case "wishlist_price_drop":
+      return product ? `/products/${product}` : null;
   }
 }
