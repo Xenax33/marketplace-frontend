@@ -31,7 +31,7 @@ export function useMyProducts(status?: ProductStatus) {
     queryKey: [...myProductsQueryKey, "list", status ?? "all"],
     queryFn: ({ pageParam }) =>
       unwrap(
-        api.GET("/api/my-products/", {
+        api.GET("/api/products/my-products/", {
           params: { query: { status, page: pageParam } },
         }),
       ),
@@ -47,7 +47,11 @@ export function useMyProduct(id: number) {
   return useQuery({
     queryKey: myProductQueryKey(id),
     queryFn: (): Promise<MyProduct> =>
-      unwrap(api.GET("/api/my-products/{id}/", { params: { path: { id } } })),
+      unwrap(
+        api.GET("/api/products/my-products/{id}/", {
+          params: { path: { id } },
+        }),
+      ),
     enabled: isAuthenticated,
   });
 }
@@ -65,7 +69,7 @@ export function useRefreshProducts() {
 export function useCreateProduct() {
   return useMutation({
     mutationFn: (product: NewProduct): Promise<MyProduct> =>
-      unwrap(api.POST("/api/my-products/", { body: product })),
+      unwrap(api.POST("/api/products/my-products/", { body: product })),
   });
 }
 
@@ -81,7 +85,7 @@ export function useUpdateProduct() {
       changes: ProductChanges;
     }): Promise<MyProduct> =>
       unwrap(
-        api.PATCH("/api/my-products/{id}/", {
+        api.PATCH("/api/products/my-products/{id}/", {
           params: { path: { id } },
           body: changes,
         }),
@@ -96,7 +100,9 @@ export function useDeleteProduct() {
   return useMutation({
     mutationFn: (id: number) =>
       unwrap(
-        api.DELETE("/api/my-products/{id}/", { params: { path: { id } } }),
+        api.DELETE("/api/products/my-products/{id}/", {
+          params: { path: { id } },
+        }),
       ),
     onSuccess: refreshProducts,
   });
@@ -112,7 +118,7 @@ export function uploadProductImage({
   position?: number;
 }) {
   return unwrap(
-    api.POST("/api/my-products/{product_pk}/images/", {
+    api.POST("/api/products/my-products/{product_pk}/images/", {
       params: { path: { product_pk: productId } },
       body: { image: file, position },
       bodySerializer: toFormData,
@@ -141,7 +147,7 @@ export function useDeleteProductImage() {
       imageId: number;
     }) =>
       unwrap(
-        api.DELETE("/api/my-products/{product_pk}/images/{id}/", {
+        api.DELETE("/api/products/my-products/{product_pk}/images/{id}/", {
           params: { path: { product_pk: productId, id: imageId } },
         }),
       ),
@@ -166,7 +172,7 @@ export function useReorderProductImages() {
           .filter(({ image, index }) => image.position !== index)
           .map(({ image, index }) =>
             unwrap(
-              api.PATCH("/api/my-products/{product_pk}/images/{id}/", {
+              api.PATCH("/api/products/my-products/{product_pk}/images/{id}/", {
                 params: { path: { product_pk: productId, id: image.id } },
                 body: { position: index },
               }),

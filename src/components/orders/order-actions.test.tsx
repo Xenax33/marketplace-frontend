@@ -52,7 +52,7 @@ describe("OrderActions", () => {
   it("lets the seller confirm a pending order", async () => {
     let patchBody: unknown = null;
     server.use(
-      http.patch(`${backend}/api/sales/41/`, async ({ request }) => {
+      http.patch(`${backend}/api/orders/sales/41/`, async ({ request }) => {
         patchBody = await request.json();
         return HttpResponse.json({ ...order, status: "confirmed" });
       }),
@@ -100,7 +100,7 @@ describe("OrderActions", () => {
 
   it("explains when the other side changed the order first", async () => {
     server.use(
-      http.patch(`${backend}/api/sales/41/`, () =>
+      http.patch(`${backend}/api/orders/sales/41/`, () =>
         HttpResponse.json(
           { status: ["Can't change a cancelled order to confirmed."] },
           { status: 400 },

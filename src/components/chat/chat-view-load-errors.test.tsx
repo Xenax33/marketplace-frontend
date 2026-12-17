@@ -9,8 +9,8 @@ import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
 const backend = "http://localhost:8000";
-const conversationUrl = `${backend}/api/conversations/4/`;
-const messagesUrl = `${backend}/api/conversations/4/messages/`;
+const conversationUrl = `${backend}/api/chat/conversations/4/`;
+const messagesUrl = `${backend}/api/chat/conversations/4/messages/`;
 const retryTimeout = { timeout: 6000 };
 
 const conversation: Conversation = {

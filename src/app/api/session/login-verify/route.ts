@@ -15,6 +15,6 @@ export async function POST(request: NextRequest) {
   }
 
   return startSessionFrom(
-    await publicApi.POST("/api/auth/login/verify/", { body }),
+    await publicApi.POST("/api/users/auth/login/verify/", { body }),
   );
 }

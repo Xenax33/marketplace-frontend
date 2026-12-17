@@ -85,7 +85,7 @@ describe("CheckoutFlow", () => {
 
   it("places a cash-on-delivery order to the buyer's address", async () => {
     server.use(
-      http.post(`${backend}/api/checkout/`, async ({ request }) => {
+      http.post(`${backend}/api/orders/checkout/`, async ({ request }) => {
         checkoutBody = await request.json();
         return HttpResponse.json({ orders: [order] }, { status: 201 });
       }),
@@ -113,7 +113,7 @@ describe("CheckoutFlow", () => {
 
   it("sends a declined card back to the payment step", async () => {
     server.use(
-      http.post(`${backend}/api/checkout/`, async ({ request }) => {
+      http.post(`${backend}/api/orders/checkout/`, async ({ request }) => {
         checkoutBody = await request.json();
         return HttpResponse.json(
           { card: ["Your card was declined."] },
@@ -156,7 +156,7 @@ describe("CheckoutFlow", () => {
           cartRequests === 1 ? cart : { ...cart, total: "720.00" },
         );
       }),
-      http.post(`${backend}/api/checkout/`, () =>
+      http.post(`${backend}/api/orders/checkout/`, () =>
         HttpResponse.json(
           { detail: "Prices changed. Please review your cart." },
           { status: 409 },

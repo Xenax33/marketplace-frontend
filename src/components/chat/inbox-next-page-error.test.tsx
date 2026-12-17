@@ -9,7 +9,7 @@ import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
 const backend = "http://localhost:8000";
-const conversationsUrl = `${backend}/api/conversations/`;
+const conversationsUrl = `${backend}/api/chat/conversations/`;
 
 const conversation: Conversation = {
   id: 4,

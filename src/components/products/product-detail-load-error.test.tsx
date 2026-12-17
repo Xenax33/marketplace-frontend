@@ -17,7 +17,7 @@ function respondWithStatus(status: number) {
     http.get(productUrl, () =>
       HttpResponse.json({ detail: "Failed." }, { status }),
     ),
-    http.get("http://localhost:8000/api/categories/", () =>
+    http.get("http://localhost:8000/api/products/categories/", () =>
       HttpResponse.json([]),
     ),
   );

@@ -20,7 +20,7 @@ const ordersQueryKey = { buyer: ["orders"], seller: ["sales"] } as const;
 function fetchOrderPage(role: OrderRole, page: number) {
   return role === "buyer"
     ? unwrap(api.GET("/api/orders/", { params: { query: { page } } }))
-    : unwrap(api.GET("/api/sales/", { params: { query: { page } } }));
+    : unwrap(api.GET("/api/orders/sales/", { params: { query: { page } } }));
 }
 
 function fetchOrder(role: OrderRole, id: number): Promise<OrderDetail> {
@@ -28,7 +28,7 @@ function fetchOrder(role: OrderRole, id: number): Promise<OrderDetail> {
 
   return role === "buyer"
     ? unwrap(api.GET("/api/orders/{id}/", params))
-    : unwrap(api.GET("/api/sales/{id}/", params));
+    : unwrap(api.GET("/api/orders/sales/{id}/", params));
 }
 
 function patchOrderStatus(
@@ -40,7 +40,7 @@ function patchOrderStatus(
 
   return role === "buyer"
     ? unwrap(api.PATCH("/api/orders/{id}/", request))
-    : unwrap(api.PATCH("/api/sales/{id}/", request));
+    : unwrap(api.PATCH("/api/orders/sales/{id}/", request));
 }
 
 export function useOrders(role: OrderRole) {

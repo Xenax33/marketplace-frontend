@@ -8,7 +8,7 @@ import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
-const imagesUrl = "http://localhost:8000/api/my-products/31/images";
+const imagesUrl = "http://localhost:8000/api/products/my-products/31/images";
 
 const product: MyProduct = {
   id: 31,

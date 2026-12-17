@@ -8,7 +8,7 @@ import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
 const backend = "http://localhost:8000";
-const messagesUrl = `${backend}/api/conversations/4/messages/`;
+const messagesUrl = `${backend}/api/chat/conversations/4/messages/`;
 
 const conversation = {
   id: 4,
@@ -66,7 +66,7 @@ describe("ChatView", () => {
           date_joined: "2026-01-01T00:00:00Z",
         }),
       ),
-      http.get(`${backend}/api/conversations/4/`, () =>
+      http.get(`${backend}/api/chat/conversations/4/`, () =>
         HttpResponse.json(conversation),
       ),
       http.get(messagesUrl, ({ request }) => {
@@ -77,7 +77,7 @@ describe("ChatView", () => {
         }
         return HttpResponse.json({ count: 2, next: null, results: history });
       }),
-      http.post(`${backend}/api/conversations/4/read/`, () => {
+      http.post(`${backend}/api/chat/conversations/4/read/`, () => {
         readRequests += 1;
         return HttpResponse.json({ marked_read: 1 });
       }),

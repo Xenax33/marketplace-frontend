@@ -80,7 +80,7 @@ export function useConversations() {
     queryKey: [...chatsQueryKey, "inbox"],
     queryFn: ({ pageParam }) =>
       unwrap(
-        api.GET("/api/conversations/", {
+        api.GET("/api/chat/conversations/", {
           params: { query: { page: pageParam } },
         }),
       ),
@@ -97,7 +97,9 @@ export function useConversation(id: number) {
   return useQuery({
     queryKey: [...chatsQueryKey, id, "details"],
     queryFn: () =>
-      unwrap(api.GET("/api/conversations/{id}/", { params: { path: { id } } })),
+      unwrap(
+        api.GET("/api/chat/conversations/{id}/", { params: { path: { id } } }),
+      ),
     enabled: isAuthenticated,
   });
 }
@@ -109,7 +111,7 @@ export function useMessageHistory(conversationId: number) {
     queryKey: messagesQueryKey(conversationId),
     queryFn: ({ pageParam }) =>
       unwrap(
-        api.GET("/api/conversations/{conversation_pk}/messages/", {
+        api.GET("/api/chat/conversations/{conversation_pk}/messages/", {
           params: {
             path: { conversation_pk: conversationId },
             query: { page: pageParam },
@@ -132,7 +134,7 @@ export function useNewMessagePolling(
     queryKey: [...messagesQueryKey(conversationId), "after", newestId],
     queryFn: async () => {
       const page = await unwrap(
-        api.GET("/api/conversations/{conversation_pk}/messages/", {
+        api.GET("/api/chat/conversations/{conversation_pk}/messages/", {
           params: {
             path: { conversation_pk: conversationId },
             query: { after: newestId },
@@ -165,7 +167,7 @@ export function useSendMessage(conversationId: number) {
   return useMutation({
     mutationFn: (body: string) =>
       unwrap(
-        api.POST("/api/conversations/{conversation_pk}/messages/", {
+        api.POST("/api/chat/conversations/{conversation_pk}/messages/", {
           params: { path: { conversation_pk: conversationId } },
           body: { body },
         }),
@@ -188,7 +190,7 @@ export function useMarkConversationRead(conversationId: number) {
   return useMutation({
     mutationFn: () =>
       unwrap(
-        api.POST("/api/conversations/{conversation_pk}/read/", {
+        api.POST("/api/chat/conversations/{conversation_pk}/read/", {
           params: { path: { conversation_pk: conversationId } },
         }),
       ),
@@ -213,7 +215,7 @@ export function useStartConversation() {
   return useMutation({
     mutationFn: ({ productId, body }: { productId: number; body: string }) =>
       unwrap(
-        api.POST("/api/conversations/", {
+        api.POST("/api/chat/conversations/", {
           body: { product: productId, body },
         }),
       ),

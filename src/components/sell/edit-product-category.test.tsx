@@ -34,7 +34,7 @@ describe("EditProductForm category", () => {
 
   it("shows the product's category once the categories arrive", async () => {
     server.use(
-      http.get("http://localhost:8000/api/categories/", async () => {
+      http.get("http://localhost:8000/api/products/categories/", async () => {
         await delay(50);
         return HttpResponse.json([
           { name: "Electronics", slug: "electronics" },

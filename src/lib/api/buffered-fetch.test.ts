@@ -13,7 +13,7 @@ describe("bufferedFetch", () => {
       .mockResolvedValue(new Response("{}"));
 
     await bufferedFetch(
-      new Request("http://localhost:8000/api/auth/login/verify/", {
+      new Request("http://localhost:8000/api/users/auth/login/verify/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: "saad@example.com", otp: "123456" }),
@@ -21,7 +21,7 @@ describe("bufferedFetch", () => {
     );
 
     const [url, init] = fetchSpy.mock.calls[0] ?? [];
-    expect(url).toBe("http://localhost:8000/api/auth/login/verify/");
+    expect(url).toBe("http://localhost:8000/api/users/auth/login/verify/");
     expect(init?.body).toBeInstanceOf(ArrayBuffer);
     expect(new TextDecoder().decode(init?.body as ArrayBuffer)).toBe(
       '{"email":"saad@example.com","otp":"123456"}',

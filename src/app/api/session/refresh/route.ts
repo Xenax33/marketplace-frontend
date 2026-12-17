@@ -17,9 +17,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { data, response } = await publicApi.POST("/api/auth/token/refresh/", {
-    body: { refresh },
-  });
+  const { data, response } = await publicApi.POST(
+    "/api/users/auth/token/refresh/",
+    {
+      body: { refresh },
+    },
+  );
 
   if (response.status === 401) {
     return withoutSessionCookies(

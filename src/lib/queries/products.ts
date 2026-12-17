@@ -50,7 +50,7 @@ export function productQueryOptions(id: number) {
 
 export const categoriesQueryOptions = queryOptions({
   queryKey: ["categories"],
-  queryFn: () => unwrap(publicApi.GET("/api/categories/")),
+  queryFn: () => unwrap(publicApi.GET("/api/products/categories/")),
   staleTime: Infinity,
 });
 

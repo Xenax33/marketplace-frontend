@@ -12,7 +12,7 @@ const router = vi.hoisted(() => ({ replace: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
-const sendCodeUrl = "http://localhost:8000/api/auth/signup/";
+const sendCodeUrl = "http://localhost:8000/api/users/auth/signup/";
 const verifyUrl = `${window.location.origin}/api/session/signup-verify`;
 
 function renderSignupFlow() {

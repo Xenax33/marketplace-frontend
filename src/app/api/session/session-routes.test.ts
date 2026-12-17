@@ -26,7 +26,7 @@ function sessionRequest(
 describe("POST /api/session/login-verify", () => {
   it("returns only the access token and stores the refresh token in an httpOnly cookie", async () => {
     server.use(
-      http.post(`${backend}/api/auth/login/verify/`, () =>
+      http.post(`${backend}/api/users/auth/login/verify/`, () =>
         HttpResponse.json({ access: "access-1", refresh: "refresh-1" }),
       ),
     );
@@ -52,7 +52,7 @@ describe("POST /api/session/login-verify", () => {
 
   it("passes the backend's validation errors through without setting cookies", async () => {
     server.use(
-      http.post(`${backend}/api/auth/login/verify/`, () =>
+      http.post(`${backend}/api/users/auth/login/verify/`, () =>
         HttpResponse.json(
           { otp: ["Invalid or expired code."] },
           { status: 400 },
@@ -85,15 +85,18 @@ describe("POST /api/session/login-verify", () => {
 describe("POST /api/session/refresh", () => {
   it("rotates the refresh cookie", async () => {
     server.use(
-      http.post(`${backend}/api/auth/token/refresh/`, async ({ request }) => {
-        const body = (await request.json()) as { refresh: string };
-        return body.refresh === "refresh-1"
-          ? HttpResponse.json({ access: "access-2", refresh: "refresh-2" })
-          : HttpResponse.json(
-              { detail: "Token is blacklisted" },
-              { status: 401 },
-            );
-      }),
+      http.post(
+        `${backend}/api/users/auth/token/refresh/`,
+        async ({ request }) => {
+          const body = (await request.json()) as { refresh: string };
+          return body.refresh === "refresh-1"
+            ? HttpResponse.json({ access: "access-2", refresh: "refresh-2" })
+            : HttpResponse.json(
+                { detail: "Token is blacklisted" },
+                { status: 401 },
+              );
+        },
+      ),
     );
 
     const response = await refresh(
@@ -106,7 +109,7 @@ describe("POST /api/session/refresh", () => {
 
   it("clears both cookies when the refresh token is rejected", async () => {
     server.use(
-      http.post(`${backend}/api/auth/token/refresh/`, () =>
+      http.post(`${backend}/api/users/auth/token/refresh/`, () =>
         HttpResponse.json({ detail: "Token is blacklisted" }, { status: 401 }),
       ),
     );
@@ -124,7 +127,7 @@ describe("POST /api/session/refresh", () => {
     "keeps both cookies when the backend fails with %i",
     async (status) => {
       server.use(
-        http.post(`${backend}/api/auth/token/refresh/`, () =>
+        http.post(`${backend}/api/users/auth/token/refresh/`, () =>
           HttpResponse.json({ detail: "Unavailable." }, { status }),
         ),
       );
@@ -150,7 +153,7 @@ describe("POST /api/session/logout", () => {
   it("blacklists the refresh token and clears the cookies", async () => {
     let blacklisted: unknown = null;
     server.use(
-      http.post(`${backend}/api/auth/logout/`, async ({ request }) => {
+      http.post(`${backend}/api/users/auth/logout/`, async ({ request }) => {
         blacklisted = await request.json();
         return HttpResponse.json({});
       }),
@@ -167,7 +170,9 @@ describe("POST /api/session/logout", () => {
 
   it("clears the cookies even when the backend is unreachable", async () => {
     server.use(
-      http.post(`${backend}/api/auth/logout/`, () => HttpResponse.error()),
+      http.post(`${backend}/api/users/auth/logout/`, () =>
+        HttpResponse.error(),
+      ),
     );
 
     const response = await logout(

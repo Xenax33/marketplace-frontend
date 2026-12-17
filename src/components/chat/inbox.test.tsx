@@ -20,7 +20,7 @@ describe("Inbox", () => {
           date_joined: "2026-01-01T00:00:00Z",
         }),
       ),
-      http.get(`${backend}/api/conversations/`, () =>
+      http.get(`${backend}/api/chat/conversations/`, () =>
         HttpResponse.json({
           count: 1,
           next: null,

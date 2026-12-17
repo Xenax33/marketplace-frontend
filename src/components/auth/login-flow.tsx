@@ -25,7 +25,7 @@ type LoginFormOutput = z.output<typeof loginFormSchema>;
 
 function sendLoginCode(email: string) {
   return toRequestResult(
-    publicApi.POST("/api/auth/login/", { body: { email } }),
+    publicApi.POST("/api/users/auth/login/", { body: { email } }),
   );
 }
 

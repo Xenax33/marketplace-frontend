@@ -18,7 +18,7 @@ export function useSellerReviews(username: string) {
     queryKey: ["reviews", username],
     queryFn: ({ pageParam }) =>
       unwrap(
-        publicApi.GET("/api/users/{username}/reviews/", {
+        publicApi.GET("/api/reviews/sellers/{username}/", {
           params: { path: { username }, query: { page: pageParam } },
         }),
       ),
@@ -33,7 +33,7 @@ export function useLeaveReview(orderId: number) {
   return useMutation({
     mutationFn: (review: NewReview) =>
       unwrap(
-        api.POST("/api/orders/{order_pk}/review/", {
+        api.POST("/api/reviews/orders/{order_pk}/", {
           params: { path: { order_pk: orderId } },
           body: review,
         }),

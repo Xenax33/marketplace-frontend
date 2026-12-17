@@ -28,7 +28,7 @@ type SignupFormOutput = z.output<typeof signupFormSchema>;
 
 function sendSignupCode(details: SignupFormOutput) {
   return toRequestResult(
-    publicApi.POST("/api/auth/signup/", { body: details }),
+    publicApi.POST("/api/users/auth/signup/", { body: details }),
   );
 }
 

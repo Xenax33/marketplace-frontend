@@ -41,7 +41,7 @@ function respondWith(detail: ProductDetail) {
 describe("ProductDetailView", () => {
   beforeEach(() => {
     server.use(
-      http.get("http://localhost:8000/api/categories/", () =>
+      http.get("http://localhost:8000/api/products/categories/", () =>
         HttpResponse.json([
           { name: "Sports & Hobbies", slug: "sports-hobbies" },
         ]),

@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
 
   if (refresh) {
     await publicApi
-      .POST("/api/auth/logout/", { body: { refresh } })
+      .POST("/api/users/auth/logout/", { body: { refresh } })
       .catch(() => undefined);
   }
 

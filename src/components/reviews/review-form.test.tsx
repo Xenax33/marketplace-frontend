@@ -7,7 +7,7 @@ import { sessionStore } from "@/lib/session/session-store";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
-const reviewUrl = "http://localhost:8000/api/orders/41/review/";
+const reviewUrl = "http://localhost:8000/api/reviews/orders/41/";
 
 describe("ReviewForm", () => {
   beforeEach(() => {

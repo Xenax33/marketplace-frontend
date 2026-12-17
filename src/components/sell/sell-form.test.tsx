@@ -31,7 +31,7 @@ describe("SellForm", () => {
     router.push.mockClear();
     sessionStore.setAuthenticated("access");
     server.use(
-      http.get(`${backend}/api/categories/`, () =>
+      http.get(`${backend}/api/products/categories/`, () =>
         HttpResponse.json([
           { name: "Sports & Hobbies", slug: "sports-hobbies" },
         ]),
@@ -58,7 +58,7 @@ describe("SellForm", () => {
     let createdBody: unknown = null;
     const uploadedPositions: string[] = [];
     server.use(
-      http.post(`${backend}/api/my-products/`, async ({ request }) => {
+      http.post(`${backend}/api/products/my-products/`, async ({ request }) => {
         createdBody = await request.json();
         return HttpResponse.json(
           {
@@ -79,7 +79,7 @@ describe("SellForm", () => {
         );
       }),
       http.post(
-        `${backend}/api/my-products/31/images/`,
+        `${backend}/api/products/my-products/31/images/`,
         async ({ request }) => {
           const body = await request.text();
           const position = /name="position"\r\n\r\n(\d+)/.exec(body)?.[1];

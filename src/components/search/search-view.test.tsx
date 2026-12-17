@@ -27,7 +27,7 @@ describe("SearchView", () => {
     navigation.query = "";
     requestedQuery = "";
     server.use(
-      http.get(`${backend}/api/categories/`, () =>
+      http.get(`${backend}/api/products/categories/`, () =>
         HttpResponse.json([
           { name: "Electronics", slug: "electronics" },
           { name: "Vehicles", slug: "vehicles" },

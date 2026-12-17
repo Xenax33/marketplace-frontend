@@ -7,7 +7,7 @@ import type { Review } from "@/lib/queries/reviews";
 import { server } from "@/test/msw/server";
 import { renderWithProviders } from "@/test/render";
 
-const reviewsUrl = "http://localhost:8000/api/users/ali/reviews/";
+const reviewsUrl = "http://localhost:8000/api/reviews/sellers/ali/";
 const retryTimeout = { timeout: 6000 };
 
 const review: Review = {

@@ -62,7 +62,7 @@ describe("OrderList", () => {
 
   it("lists sales from the sales endpoint with the buyer's name", async () => {
     server.use(
-      http.get(`${backend}/api/sales/`, () =>
+      http.get(`${backend}/api/orders/sales/`, () =>
         HttpResponse.json({ count: 1, next: null, results: [summary] }),
       ),
     );

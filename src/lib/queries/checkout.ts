@@ -12,7 +12,7 @@ export function usePlaceOrder() {
 
   return useMutation({
     mutationFn: (checkout: CheckoutRequest) =>
-      unwrap(api.POST("/api/checkout/", { body: checkout })),
+      unwrap(api.POST("/api/orders/checkout/", { body: checkout })),
     onSettled: () =>
       Promise.all(
         ["cart", "orders", "products", "my-products"].map((key) =>

@@ -11,7 +11,7 @@ const router = vi.hoisted(() => ({ push: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
-const conversationsUrl = "http://localhost:8000/api/conversations/";
+const conversationsUrl = "http://localhost:8000/api/chat/conversations/";
 
 function renderSheet() {
   return renderWithProviders(
